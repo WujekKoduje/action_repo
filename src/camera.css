@@ -3,6 +3,8 @@
    Deliberately does NOT load the shared styles.css.
    ============================================================ */
 
+@import './fonts-camera.css';
+
 :root {
   --cam-accent: #d9a25c;
 }
@@ -238,29 +240,30 @@ a:hover {
   letter-spacing: 0.1em;
 }
 
-/* CC BY 4.0 credit for the 3D model — required, so it stays in the DOM and
-   comes up to full contrast on hover / keyboard focus. Quiet, never hidden. */
+/* CC BY 4.0 credit for the 3D model — a licence requirement, so it is always
+   legible (≥4.5:1 against the stage; it used to sit at ~1.5:1 until hovered,
+   which on a phone means never). Small and out of the way, not hidden. */
 .attr {
-  font-size: 9px;
-  letter-spacing: 0.03em;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
   margin-top: 5px;
-  color: #2f3137;
-  transition: color 0.3s ease;
-}
-
-.attr a {
-  color: #34373d;
-  transition: color 0.3s ease;
-}
-
-.cam__credit:hover .attr,
-.attr:focus-within {
   color: #8b8f98;
 }
 
-.cam__credit:hover .attr a,
-.attr a:focus {
+.attr a {
   color: var(--cam-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.attr a:hover {
+  color: #eab878;
+}
+
+.attr a:focus-visible {
+  outline: 2px solid var(--cam-accent);
+  outline-offset: 2px;
 }
 
 .cam-back {
@@ -313,11 +316,15 @@ a:hover {
   .cam__title {
     font-size: 29px;
   }
+  /* Lifted a little: the licence credit below is now legible, so it takes more room. */
   .cam__hint {
-    bottom: 124px;
+    bottom: 158px;
   }
   .cam__cue {
-    bottom: 62px;
+    bottom: 92px;
+  }
+  .cam__cue-text {
+    white-space: nowrap;
   }
   .cam__credit {
     left: 14px;

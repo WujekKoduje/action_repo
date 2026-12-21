@@ -32,15 +32,12 @@ function buildItem(item) {
   img.decoding = 'async';
   fig.appendChild(img);
 
-  if (item.chip) {
-    const chip = document.createElement('figcaption');
-    chip.className = 'g-chip';
-    chip.textContent = item.chip;
-    fig.appendChild(chip);
-  } else if (item.caption) {
+  // Shot details (camera + lens) or the portrait caption: one quiet caption style.
+  const text = item.chip || item.caption;
+  if (text) {
     const cap = document.createElement('figcaption');
     cap.className = 'cap';
-    cap.textContent = item.caption;
+    cap.textContent = text;
     fig.appendChild(cap);
   }
   return fig;
@@ -50,7 +47,7 @@ function render(key) {
   const section = SECTIONS[key];
   document.title = `${section.title} — Łukasz Matysiak Photography`;
   titleEl.textContent = section.title;
-  countEl.textContent = `${section.items.length} PHOTOS`;
+  countEl.textContent = `${section.items.length} photos`;
 
   grid.replaceChildren(...section.items.map(buildItem));
 

@@ -113,7 +113,7 @@ function initSeeAllCounts() {
   $$('[data-count-for]').forEach((el) => {
     const key = el.dataset.countFor;
     const n = SECTIONS[key]?.items.length;
-    if (n) el.textContent = `${n} PHOTOS`;
+    if (n) el.textContent = `${n} photos`;
   });
 }
 
@@ -189,47 +189,6 @@ function initReveal() {
   };
   window.addEventListener('scroll', forcePassed, { passive: true });
   forcePassed();
-}
-
-/* ---------- Stats count-up ---------- */
-function initStats() {
-  const els = $$('.stat__num[data-count]');
-  if (!els.length) return;
-
-  // Reset to 0 up front (HTML ships the final value for the no-JS case) so the
-  // numbers don't visibly snap back when they scroll into view.
-  if (!prefersReducedMotion) els.forEach((el) => (el.textContent = '0+'));
-
-  const run = (el) => {
-    const target = parseInt(el.dataset.count, 10) || 0;
-    if (prefersReducedMotion) {
-      el.textContent = `${target}+`;
-      return;
-    }
-    const duration = 1400;
-    const start = performance.now();
-    const step = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = `${Math.round(eased * target)}+`;
-      if (p < 1) requestAnimationFrame(step);
-      else el.textContent = `${target}+`;
-    };
-    requestAnimationFrame(step);
-  };
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          run(entry.target);
-          io.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.4 }
-  );
-  els.forEach((el) => io.observe(el));
 }
 
 /* ---------- Scroll-driven effects: nav, active link, kinetic, parallax ---------- */
@@ -341,7 +300,6 @@ function boot() {
   initAutomotive();
   initMenu();
   initReveal();
-  initStats();
   initContactLinks();
   initScrollFx();
   initTapFallback();

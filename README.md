@@ -27,7 +27,7 @@ framework — plain HTML, CSS and small vanilla-JS modules.
 | Data       | `src/gallery-data.js` — **generated** from `scripts/photo-manifest.mjs`; every photo, alt, EXIF and dimension, plus the camera-LCD frame list |
 | Images     | `public/images/*` — web-sized WebP (`<slug>.webp` grid + `<slug>-full.webp` lightbox), optimized logos, and the 13 camera-LCD frames (`camera-N.webp`, 1536×1024) |
 | 3D model   | `public/camera/*` — mesh + textures for the Camera Experience, copied **verbatim** from the handoff (the textures are tuned; don't re-encode) |
-| Fonts      | Google Fonts (Archivo, Bricolage Grotesque, Instrument Serif; Space Grotesk + Space Mono on the camera page) |
+| Fonts      | Self-hosted woff2 in `src/fonts/` (latin + latin-ext; SIL OFL): Archivo, Bricolage Grotesque, Instrument Serif — plus Space Grotesk + Space Mono on the camera page. `@font-face` rules live in `src/fonts.css` / `src/fonts-camera.css`; the site makes no third-party requests |
 | Deploy     | GitHub Actions → GitHub Pages, custom domain `lukaszmatysiak.art` (`public/CNAME`)               |
 
 Intro overlay, scroll-reactive nav with active-section links + mobile drawer,
@@ -101,6 +101,10 @@ npm run optimize:images -- --data-only
 Edit photo metadata / ordering in `scripts/photo-manifest.mjs`, never in the
 generated `src/gallery-data.js`.
 
+`public/images/camera-still.webp` is a transparent render of the 3D camera
+(taken from `camera.html` at 2× and cropped) used by the Camera Experience card
+on the home page; it carries the same CC BY credit as the page itself.
+
 ## Deployment
 
 `.github/workflows/deploy.yml` runs `npm test` on every push **and pull request**
@@ -114,10 +118,11 @@ to `main`; pushes to `main` also publish `dist/` to GitHub Pages.
 
 The 3D camera on `camera.html` is **"Canon EOS 5D Mark IV" by RAW
 (sketchfab.com/ocbsketch), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**.
-The credit lives in `camera.html` (`.attr`, bottom-left) and **must stay in the
-page**: it is deliberately very quiet, and comes up to full contrast on hover /
-keyboard focus — quiet is fine, hidden is not (`npm test` fails if it goes
-missing). All photographs are Łukasz Matysiak's own work.
+The credit lives in `camera.html` (`.attr`, bottom-left) and, because the home
+page shows a render of the model, under the Camera Experience card in
+`index.html` (`.camera-credit`). It **must stay on both pages and stay legible**
+(small is fine, ≥4.5:1 contrast, never hover-only) — `npm test` fails if either
+goes missing. All photographs are Łukasz Matysiak's own work.
 
 ## Known iPhone Safari quirk: first tap after the intro
 

@@ -125,6 +125,23 @@ async function run() {
       const s = await head(`${BASE}/camera/${f}`);
       s === 200 || s === 304 ? ok(`/camera/${f} → ${s}`) : fail(`/camera/${f} → ${s}`);
     }
+    // Self-hosted fonts: every woff2 referenced from the built stylesheets must resolve.
+    console.log('\nself-hosted fonts:');
+    const fontFiles = new Set();
+    for (const page of [index, contact, camera, await (await fetch(`${BASE}/gallery.html`)).text()]) {
+      for (const u of assetUrls(page).filter((x) => x.endsWith('.css'))) {
+        const css = await (await fetch(BASE + u)).text();
+        for (const m of css.matchAll(/url\(([^)]+?\.woff2)\)/g)) {
+          fontFiles.add(new URL(m[1].replace(/['"]/g, ''), BASE + u).pathname);
+        }
+      }
+    }
+    for (const f of fontFiles) {
+      const s = await head(BASE + f);
+      s === 200 || s === 304 ? ok(`${f} → ${s}`) : fail(`${f} → ${s}`);
+    }
+    fontFiles.size >= 10 ? ok(`${fontFiles.size} font files shipped`) : fail(`only ${fontFiles.size} font files found in the built CSS`);
+
     // The 3D model is CC BY 4.0 — the credit must stay in the page.
     /RAW \(sketchfab\.com\/ocbsketch\)/.test(camera) && camera.includes('creativecommons.org/licenses/by/4.0')
       ? ok('camera.html keeps the CC BY 4.0 model credit')
@@ -135,9 +152,12 @@ async function run() {
 
     // ---- nav: every page links to the Camera Experience ----
     for (const [name, html] of [['index.html', index], ['gallery.html', await (await fetch(`${BASE}/gallery.html`)).text()], ['contact.html', contact]]) {
-      /<span class="nav__num">06<\/span> CE/.test(html) && /06<\/span> CAMERA EXPERIENCE/.test(html)
-        ? ok(`${name} nav has "06 CE" (bar + drawer)`)
+      />CAMERA<\/a>/.test(html) && />CAMERA EXPERIENCE<\/a>/.test(html)
+        ? ok(`${name} nav links to the Camera Experience (bar + drawer)`)
         : fail(`${name} nav is missing the Camera Experience link`);
+      /fonts\.googleapis\.com|fonts\.gstatic\.com/.test(html)
+        ? fail(`${name} still loads fonts from Google (fonts are self-hosted)`)
+        : ok(`${name} loads no third-party fonts`);
     }
 
     // ---- gallery.html + every section ----
@@ -183,7 +203,7 @@ async function run() {
         ? ok(`${k}: ${n} photos`)
         : fail(`${k}: expected ${n}, got ${SECTIONS[k]?.items.length}`);
     }
-    for (const m of index.matchAll(/data-count-for="([^"]+)">(\d+) PHOTOS/g)) {
+    for (const m of index.matchAll(/data-count-for="([^"]+)">(\d+) photos/g)) {
       const [, key, shown] = m;
       Number(shown) === expected[key]
         ? ok(`"see all" card for ${key} shows ${shown}`)
@@ -195,6 +215,17 @@ async function run() {
     SECTIONS.automotive.items.slice(0, 14).filter((_, i) => i !== 4).every((i) => i.chip)
       ? ok('every automotive hero-pool item has an EXIF chip')
       : fail('some automotive hero-pool items missing chip');
+    // The home page's Camera Experience teaser: a still + the model credit (CC BY needs it wherever the model is shown).
+    /images\/camera-still\.webp/.test(index) && /class="camera-credit"[^>]*>[^<]*RAW \(sketchfab\.com\/ocbsketch\)/.test(index)
+      ? ok('home page camera teaser has its still + the CC BY credit')
+      : fail('home page camera teaser is missing its still or the CC BY credit');
+    const stillS = await head(BASE + '/images/camera-still.webp');
+    stillS === 200 || stillS === 304 ? ok(`/images/camera-still.webp → ${stillS}`) : fail(`/images/camera-still.webp → ${stillS}`);
+    for (const [name, html] of [['index.html', index], ['gallery.html', gallery]]) {
+      ['lbCap', 'lbCount', 'lbPrev', 'lbNext', 'lbClose'].every((id) => html.includes(`id="${id}"`))
+        ? ok(`${name} lightbox has caption + counter + controls`)
+        : fail(`${name} lightbox is missing an element lightbox.js expects`);
+    }
     (index.match(/<img /g) || []).length >= 40
       ? ok(`index.html has ${(index.match(/<img /g) || []).length} <img> tags`)
       : fail('index.html has too few <img> tags');
