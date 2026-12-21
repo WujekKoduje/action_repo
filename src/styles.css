@@ -1452,26 +1452,55 @@ img {
 
 /* main.js reveals by setting inline opacity/transform on the element. */
 
-/* ---------- Lightbox ---------- */
+/* ---------- Lightbox ----------
+   The photo gets the whole screen. Counter, caption, close and arrows float over
+   it: on most photos they land in the letterbox bars, and the soft scrims keep them
+   readable where they don't. (Pinch-zoom is the browser's own; see lightbox.js.) */
 .lightbox {
+  --lb-gutter: 12px;
+  --lb-top: env(safe-area-inset-top, 0px);
+  --lb-bottom: env(safe-area-inset-bottom, 0px);
+  --lb-left: env(safe-area-inset-left, 0px);
+  --lb-right: env(safe-area-inset-right, 0px);
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(6, 6, 5, 0.92);
+  background: rgba(6, 6, 5, 0.94);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: var(--lb-gutter);
   cursor: zoom-out;
 }
 
+/* Scrims behind the controls: darken the photo's very top and bottom edge only. */
+.lightbox::before,
+.lightbox::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lightbox::before {
+  top: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+}
+
+.lightbox::after {
+  bottom: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+}
+
 .lightbox__img {
-  max-width: 92vw;
-  /* Leaves room underneath for the caption + counter. */
-  max-height: calc(100vh - 150px);
-  max-height: calc(100dvh - 150px);
+  /* Fill the screen (less the gutter) in whichever direction runs out first. */
+  max-width: 100%;
+  max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -1479,20 +1508,24 @@ img {
   cursor: default;
 }
 
+/* The wrapper is only a hook for the markup; caption and counter position themselves. */
 .lightbox__meta {
+  display: contents;
+}
+
+.lightbox__cap,
+.lightbox__count {
   position: absolute;
-  left: 72px;
-  right: 72px;
-  bottom: 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  text-align: center;
+  z-index: 2;
   pointer-events: none;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.75);
 }
 
 .lightbox__cap {
+  left: calc(72px + var(--lb-left));
+  right: calc(72px + var(--lb-right));
+  bottom: calc(22px + var(--lb-bottom));
+  text-align: center;
   font-family: 'Instrument Serif', Georgia, serif;
   font-style: italic;
   font-size: 18px;
@@ -1501,10 +1534,12 @@ img {
 }
 
 .lightbox__count {
+  top: calc(28px + var(--lb-top));
+  left: calc(24px + var(--lb-left));
   font-size: 13px;
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
-  color: var(--muted);
+  color: var(--fg);
 }
 
 .lightbox__cap:empty {
@@ -1513,8 +1548,9 @@ img {
 
 .lightbox__close {
   position: absolute;
-  top: 20px;
-  right: 24px;
+  z-index: 2;
+  top: calc(12px + var(--lb-top));
+  right: calc(16px + var(--lb-right));
   width: 48px;
   height: 48px;
   padding: 0;
@@ -1533,6 +1569,10 @@ img {
   appearance: none;
 }
 
+.lightbox__close svg {
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.7));
+}
+
 /* Mouse/touch never see a box here (iOS drew one); keyboard users still get a ring. */
 .lightbox__close:focus-visible {
   outline: 2px solid var(--accent);
@@ -1541,14 +1581,15 @@ img {
 
 .lightbox__nav {
   position: absolute;
+  z-index: 2;
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  background: rgba(243, 240, 234, 0.08);
-  border: 1px solid rgba(243, 240, 234, 0.2);
+  background: rgba(10, 10, 9, 0.45);
+  border: 1px solid rgba(243, 240, 234, 0.28);
   color: var(--fg);
   width: 48px;
   height: 48px;
@@ -1558,11 +1599,36 @@ img {
 }
 
 .lightbox__nav--prev {
-  left: 24px;
+  left: calc(16px + var(--lb-left));
 }
 
 .lightbox__nav--next {
-  right: 24px;
+  right: calc(16px + var(--lb-right));
+}
+
+/* Phones and tablets: edge to edge, and the arrows drop to the bottom corners
+   (beside the caption, under the thumb) so they never sit on the photo. */
+@media (max-width: 640px), (pointer: coarse) {
+  .lightbox {
+    --lb-gutter: 0px;
+  }
+  .lightbox__nav {
+    top: auto;
+    bottom: calc(10px + var(--lb-bottom));
+    transform: none;
+    width: 44px;
+    height: 44px;
+  }
+  .lightbox__nav--prev {
+    left: calc(12px + var(--lb-left));
+  }
+  .lightbox__nav--next {
+    right: calc(12px + var(--lb-right));
+  }
+  .lightbox__cap {
+    left: calc(68px + var(--lb-left));
+    right: calc(68px + var(--lb-right));
+  }
 }
 
 /* ---------- Responsive ---------- */
