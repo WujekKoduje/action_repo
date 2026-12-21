@@ -43,6 +43,34 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
+## Claude Code design skills
+
+`.claude/settings.json` enables three design plugins for further development
+of the site in [Claude Code](https://code.claude.com):
+
+| Plugin | From | Use it for |
+| ------ | ---- | ---------- |
+| `frontend-design` | Anthropic's `claude-plugins-official` marketplace | Distinctive, production-grade frontend work |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) | Design commands (`/impeccable audit`, `polish`, `critique` …) and a detector that checks edits to UI files |
+| `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT) | Art direction and a local browser check for pages |
+
+Open the project in Claude Code and accept the folder trust prompt, then install
+the plugins once per machine:
+
+```bash
+claude plugin install frontend-design@claude-plugins-official --scope project
+claude plugin install impeccable@impeccable --scope project
+claude plugin install taste-skill@taste-skill --scope project
+```
+
+Impeccable runs hooks on session start, on every edit and when a turn ends,
+and fetches its checksummed engine binary the first time. Switch its checks off
+with `/impeccable hooks off`, or drop `impeccable@impeccable` from
+`enabledPlugins` to remove it.
+
+The look of the site comes from the Claude Design handoffs, so treat these as
+reviewers and helpers for targeted changes, not as a reason to restyle it.
+
 ## Build & test
 
 ```bash
