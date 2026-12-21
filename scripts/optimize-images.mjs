@@ -215,9 +215,13 @@ async function run() {
   }
 
   // ---- Prune stale outputs ---------------------------------------
+  // Hand-made assets live in the same folder but are not generated from the
+  // manifest — never prune them. (camera-still.webp is the render of the 3D
+  // camera shown on the home page card; it was once deleted by this very loop.)
+  const HAND_MADE = new Set(['camera-still.webp']);
   if (!DATA_ONLY) {
     for (const f of await readdir(OUT_DIR)) {
-      if (!produced.has(f)) {
+      if (!produced.has(f) && !HAND_MADE.has(f)) {
         await rm(join(OUT_DIR, f));
         console.log(`  rm    ${f}  (stale)`);
       }
