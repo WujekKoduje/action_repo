@@ -116,12 +116,15 @@ export function initLightbox({ root = document, getGroup }) {
 
   // Swipe left / right on touch screens (a swipe never produces a click, so it
   // can't close the viewer by accident).
+  // The photo can be pinch-zoomed with the browser's own zoom; while it is, a
+  // one-finger drag pans the photo and must not flip to the next one.
+  const pinchZoomed = () => !!window.visualViewport && window.visualViewport.scale > 1.02;
   let start = null;
   box.addEventListener('touchstart', (e) => {
-    start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    start = e.touches.length === 1 && !pinchZoomed() ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
   }, { passive: true });
   box.addEventListener('touchend', (e) => {
-    if (!start || box.hidden) return;
+    if (!start || box.hidden || pinchZoomed()) return;
     const t = e.changedTouches[0];
     const dx = t.clientX - start.x;
     const dy = t.clientY - start.y;
