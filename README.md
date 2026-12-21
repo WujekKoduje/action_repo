@@ -30,9 +30,9 @@ framework — plain HTML, CSS and small vanilla-JS modules.
 | Fonts      | Self-hosted woff2 in `src/fonts/` (latin + latin-ext; SIL OFL): Archivo, Bricolage Grotesque, Instrument Serif — plus Space Grotesk + Space Mono on the camera page. `@font-face` rules live in `src/fonts.css` / `src/fonts-camera.css`; the site makes no third-party requests |
 | Deploy     | GitHub Actions → GitHub Pages, custom domain `lukaszmatysiak.art` (`public/CNAME`)               |
 
-Intro overlay, scroll-reactive nav with active-section links + mobile drawer,
-reveal-on-scroll, parallax hero, kinetic headline, count-up
-stats, brand marquee and a section-scoped lightbox. Responsive to 375 px,
+A parallax hero that opens with a short photo fade (no intro screen to dismiss),
+scroll-reactive nav with active-section links + mobile drawer, heading reveals,
+kinetic headline, brand marquee and a section-scoped lightbox. Responsive to 375 px,
 honours `prefers-reduced-motion`, works without JS (previews + a note on the
 gallery).
 
@@ -124,16 +124,14 @@ page shows a render of the model, under the Camera Experience card in
 (small is fine, ≥4.5:1 contrast, never hover-only) — `npm test` fails if either
 goes missing. All photographs are Łukasz Matysiak's own work.
 
-## Known iPhone Safari quirk: first tap after the intro
+## Known iPhone Safari quirk: first tap
 
-On iPhone Safari the first tap on a link after the intro was ignored — but only
-when the intro had been dismissed by **swiping** (dismissing it with a tap was
-fine). The old intro was the thing the finger landed on, was switched off in the
-middle of that touch, and was deleted while the page was still gliding.
-`initIntro` in `src/main.js` now keeps it inert: the overlay is
-`pointer-events: none` (touches go to the page beneath, and the nav is held
-inert until the intro is dismissed), no listener is added or removed mid-touch,
-and the element is only deleted once scrolling has been still for 700 ms.
+The site used to open with a full-screen intro overlay. On iPhone Safari the
+first tap on a link after it was ignored when the overlay had been dismissed by
+**swiping** (a tap was fine): the overlay was the thing the finger landed on, was
+switched off mid-touch, and was deleted while the page was still gliding. The
+overlay has since been removed (the hero now opens on its own), which removes
+the cause.
 
 As a safety net, `src/tap-fallback.js` (iPhone only) delivers the click itself
 if a clear tap on a link, button or photo ends and no click follows within
