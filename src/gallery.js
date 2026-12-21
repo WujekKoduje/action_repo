@@ -1,7 +1,7 @@
 import './styles.css';
 import { SECTIONS, SECTION_ORDER } from './gallery-data.js';
 import { initMenu } from './menu.js';
-import { initLightbox } from './lightbox.js';
+import { initLightbox, makeOpenable } from './lightbox.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -30,6 +30,7 @@ function buildItem(item) {
   if (item.h) img.height = item.h;
   img.loading = 'lazy';
   img.decoding = 'async';
+  makeOpenable(img);
   fig.appendChild(img);
 
   // Shot details (camera + lens) or the portrait caption: one quiet caption style.

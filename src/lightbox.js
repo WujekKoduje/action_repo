@@ -7,6 +7,15 @@
 const SWIPE_MIN = 50; // px of horizontal travel that counts as a swipe
 const FOCUSABLE = 'button:not([hidden]):not([disabled])';
 
+// Photos open the viewer on click; this makes them reachable and operable from
+// the keyboard too (Tab to focus, Enter or Space to open). They stay <img>
+// elements — the alt text is their accessible name — so layouts are untouched.
+export function makeOpenable(img) {
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  img.setAttribute('aria-haspopup', 'dialog');
+}
+
 export function initLightbox({ root = document, getGroup }) {
   const box = document.getElementById('lightbox');
   const boxImg = document.getElementById('lbImg');
@@ -76,6 +85,18 @@ export function initLightbox({ root = document, getGroup }) {
   root.addEventListener('click', (e) => {
     const img = e.target;
     if (img instanceof HTMLImageElement && img.closest('[data-lightbox]')) open(img);
+  });
+
+  // Photos already on the page (the home page's are in the HTML); the gallery
+  // builds its own later and calls makeOpenable as it does.
+  root.querySelectorAll('[data-lightbox] img').forEach(makeOpenable);
+
+  root.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.closest('[data-lightbox]')) return;
+    e.preventDefault(); // Space would otherwise scroll the page
+    open(img);
   });
 
   box.addEventListener('click', close);

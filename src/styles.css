@@ -570,6 +570,17 @@ img {
   animation: marquee 40s linear infinite;
 }
 
+/* Let people hold the logos still to read them: hover with a mouse, press and
+   hold on a touch screen. */
+@media (hover: hover) {
+  .brands__marquee:hover .brands__track {
+    animation-play-state: paused;
+  }
+}
+.brands__marquee:active .brands__track {
+  animation-play-state: paused;
+}
+
 .brands__group {
   display: flex;
   align-items: center;
@@ -826,6 +837,13 @@ img {
   .g-item:hover .cap {
     opacity: 1;
   }
+}
+
+/* Photos open the viewer from the keyboard too (Tab to one, Enter or Space).
+   The ring sits inside the photo because the frames clip anything outside. */
+[data-lightbox] img[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
 }
 
 /* Gentle zoom on hover for gallery imagery.
@@ -1115,7 +1133,7 @@ img {
 
 .footer__copy {
   font-size: 12px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   color: var(--muted);
 }
 
@@ -1181,6 +1199,7 @@ img {
   font-size: 19px;
   color: var(--muted);
   max-width: 480px;
+  text-wrap: pretty; /* no single word stranded on the last line */
 }
 
 .contact-grid {
