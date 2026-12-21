@@ -552,6 +552,30 @@ export const SECTIONS = {
         "h": 801,
         "alt": "Close portrait, woman in a cow-print coat and black turtleneck by a wooden door",
         "caption": "Close and calm against warm wood."
+      },
+      {
+        "src": "./images/portrait-36.webp",
+        "full": "./images/portrait-36-full.webp",
+        "w": 1200,
+        "h": 800,
+        "alt": "Black and white portrait, woman in black sportswear seated cross-legged on a mat in a dark studio with tall windows",
+        "caption": "Still and low-key, in window light."
+      },
+      {
+        "src": "./images/portrait-37.webp",
+        "full": "./images/portrait-37-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Woman in black sportswear holding a kettlebell overhead with one arm against a pale wall",
+        "caption": "Kettlebell overhead, eyes on the lens."
+      },
+      {
+        "src": "./images/portrait-38.webp",
+        "full": "./images/portrait-38-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Dancer in black sportswear and white socks holding a standing split against a dark wall under a single spot",
+        "caption": "A standing split in a pool of light."
       }
     ]
   },

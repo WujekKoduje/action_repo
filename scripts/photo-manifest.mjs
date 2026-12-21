@@ -104,6 +104,10 @@ export const SECTIONS = {
       { dir: DL_2026_11_27, file: 'L1020601.jpg', slug: 'portrait-33', alt: 'Woman in a cow-print coat glancing back beside a wooden door on a cobbled street', caption: 'Cow print on the cobbles.' },
       { dir: DL_2026_11_27, file: 'L1020619.jpg', slug: 'portrait-34', alt: 'Woman in a cow-print coat on wet leaf-strewn steps beside blue iron railings', caption: 'Rainy steps, blue ironwork.' },
       { dir: DL_2026_11_27, file: 'L1020596-2.jpg', slug: 'portrait-35', alt: 'Close portrait, woman in a cow-print coat and black turtleneck by a wooden door', caption: 'Close and calm against warm wood.' },
+      // Added 2026-12-21 (also loose in Downloads — same folder as the batch above).
+      { dir: DL_2026_11_27, file: 'DSCF2931.jpg', slug: 'portrait-36', alt: 'Black and white portrait, woman in black sportswear seated cross-legged on a mat in a dark studio with tall windows', caption: 'Still and low-key, in window light.' },
+      { dir: DL_2026_11_27, file: 'DSCF2854.jpg', slug: 'portrait-37', alt: 'Woman in black sportswear holding a kettlebell overhead with one arm against a pale wall', caption: 'Kettlebell overhead, eyes on the lens.' },
+      { dir: DL_2026_11_27, file: 'DSCF2833.jpg', slug: 'portrait-38', alt: 'Dancer in black sportswear and white socks holding a standing split against a dark wall under a single spot', caption: 'A standing split in a pool of light.' },
     ],
   },
 
