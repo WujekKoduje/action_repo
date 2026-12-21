@@ -20,59 +20,6 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 // A real in-page section fragment, e.g. "#products" (not "#" or "#!x").
 const sectionHash = () => /^#[A-Za-z][\w-]*$/.test(location.hash) && location.hash;
 
-/* ---------- Intro overlay ---------- */
-function initIntro() {
-  const intro = $('#intro');
-  if (!intro) return;
-
-  // Arriving with a section hash (e.g. back from the gallery) skips the intro.
-  if (sectionHash()) {
-    intro.remove();
-    return;
-  }
-
-  // The intro is a purely visual overlay. Observed on iPhone: dismissing it by
-  // SWIPING left the next tap on a link ignored, while dismissing it by tapping
-  // was fine. A tap is over in milliseconds, but a swipe leaves the page
-  // gliding — and the intro used to be the touch target, got switched off
-  // mid-touch, and was deleted ~0.65s later while that glide was still going.
-  // So now: it never receives touches (pointer-events:none in CSS), nothing is
-  // added or removed mid-touch (every listener stays registered; they are
-  // no-ops once dismissed), and the element is only deleted after scrolling
-  // has been idle. The page is also never scroll-locked, so the first swipe
-  // simply scrolls it underneath while the intro fades.
-  const root = document.documentElement;
-  root.classList.add('intro-on'); // keeps the nav (visible beneath) from being tapped through the overlay
-
-  let dismissed = false;
-  let removeTimer = 0;
-  const finish = () => {
-    window.removeEventListener('scroll', scheduleRemoval);
-    intro.remove();
-  };
-  // Restarted by every scroll event, so it only fires once the page has been
-  // still for a while — and never sooner than the 0.6s fade.
-  function scheduleRemoval() {
-    clearTimeout(removeTimer);
-    removeTimer = setTimeout(finish, 700);
-  }
-
-  const dismiss = (e) => {
-    if (dismissed) return;
-    // Ignore scroll events that don't actually move the page.
-    if (e && e.type === 'scroll' && window.scrollY < 2) return;
-    dismissed = true;
-    root.classList.remove('intro-on');
-    intro.classList.add('intro--hidden');
-    window.addEventListener('scroll', scheduleRemoval, { passive: true });
-    scheduleRemoval();
-  };
-
-  ['wheel', 'touchstart', 'keydown', 'click', 'scroll'].forEach((t) =>
-    window.addEventListener(t, dismiss, { passive: true })
-  );
-}
-
 /* ---------- Hash scroll on load (nav-height aware) ---------- */
 function initHashScroll() {
   const hash = sectionHash();
@@ -292,7 +239,6 @@ function initScrollFx() {
 
 /* ---------- Boot ---------- */
 function boot() {
-  initIntro();
   initHashScroll();
   initHeroText();
   initScrollTop();
