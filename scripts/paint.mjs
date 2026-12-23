@@ -189,9 +189,22 @@ for (const f of (await readdir(IMAGES)).filter((x) => x.startsWith('logo-'))) {
   const { width, height } = info;
   const out = Buffer.alloc(width * height * 4);
   const [r, g, b] = rgb(INK);
-  for (let i = 0; i < width * height; i++) out.set([r, g, b, data[i * info.channels]], i * 4);
+  // Crop to what is visible. (sharp's trim() takes the top-left pixel for the
+  // background, and cut the stem off the P of PXN, which fills that corner.)
+  let [left, top, right, bottom] = [width, height, -1, -1];
+  for (let i = 0; i < width * height; i++) {
+    const alpha = data[i * info.channels];
+    out.set([r, g, b, alpha], i * 4);
+    if (alpha <= 4) continue;
+    const x = i % width;
+    const y = (i - x) / width;
+    left = Math.min(left, x);
+    right = Math.max(right, x);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y);
+  }
   await sharp(out, { raw: { width, height, channels: 4 } })
-    .trim({ threshold: 4 })
+    .extract({ left, top, width: right - left + 1, height: bottom - top + 1 })
     .png({ palette: true, compressionLevel: 9 })
     .toFile(join(MARKS, f.replace(/^logo-|\.\w+$/g, '') + '.png'));
 }
