@@ -23,10 +23,11 @@ replaced their look and kept their content and functions.
 | ---------- | ----------------------------------------------------------------------------------------------- |
 | Bundler    | Vite 8, multi-page (`index` / `gallery` / `contact` / `camera`), `base: './'` so it runs from any path |
 | Styles     | `src/styles.css` (shared by index / gallery / contact) + `src/camera.css` (camera page)         |
-| Behaviour  | `src/main.js` (portfolio), `src/gallery.js`, `src/contact.js`, `src/camera.js`; shared `menu.js`, `lightbox.js`, `paint.js` |
+| Behaviour  | `src/main.js` (portfolio), `src/gallery.js`, `src/contact.js`, `src/camera.js`; shared `menu.js`, `lightbox.js`, `paint.js`, `photo-sizes.js`, `connection.js` |
 | Colour     | `src/paint-data.js` — **generated** by `scripts/paint.mjs`: one colour ("paint") measured from each photo, a readable text colour for it, and the order of the strips |
 | Data       | `src/gallery-data.js` — **generated** from `scripts/photo-manifest.mjs`; every photo, alt, EXIF and dimension, plus the camera-LCD frame list |
 | Images     | `public/images/*` — web-sized WebP (`<slug>.webp` grid + `<slug>-full.webp` lightbox), optimized logos, and the 13 camera-LCD frames (`camera-N.webp`, 1536×1024) |
+| Smaller copies | `public/small/*` (~45 KB, phones and laptop grids) and `public/thumbs/*` (~15 KB, previews) — **generated** by `scripts/paint.mjs` |
 | 3D model   | `public/camera/*` — mesh + textures for the Camera Experience, copied **verbatim** from the handoff (the textures are tuned; don't re-encode) |
 | Fonts      | Self-hosted woff2 in `src/fonts/` (latin + latin-ext; SIL OFL): Archivo everywhere, plus Space Mono on the 3D camera's own screen. `@font-face` rules live in `src/fonts.css` / `src/fonts-camera.css`; the site makes no third-party requests |
 | Deploy     | GitHub Actions → GitHub Pages, custom domain `lukaszmatysiak.art` (`public/CNAME`)               |
@@ -101,12 +102,23 @@ npm run optimize:images -- --data-only
 ```
 
 Encoding is followed by `npm run paint`, which measures each photo's colour and
-writes `src/paint-data.js`, `public/thumbs/` and the one-ink client logos in
+writes `src/paint-data.js`, `public/thumbs/`, `public/small/` and the one-ink client logos in
 `public/marks/`. Run it by itself after adding or removing photos by hand;
 `npm test` fails if a photo has no colour.
 
 Edit photo metadata / ordering in `scripts/photo-manifest.mjs`, never in the
 generated `src/gallery-data.js`.
+
+### Slow connections
+
+- The browser picks between `public/small/` and `public/images/` by screen
+  (`srcset`; which file is meant for what is in `src/photo-sizes.js`).
+- The viewer shows a preview at once, then the sharp file, and only then
+  fetches the photos next to it.
+- `src/connection.js` tells whether the line is slow: Chrome, Edge and Samsung
+  Internet report it, and for Safari and Firefox it is measured from the files
+  the page has loaded anyway. On a slow line, or with data saver on, the viewer
+  uses the page-sized file and skips the full-size neighbours.
 
 `public/images/camera-still.webp` is a transparent render of the 3D camera
 (taken from `camera.html` at 2× and cropped) for the Camera Experience section

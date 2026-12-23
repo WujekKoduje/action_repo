@@ -17,7 +17,6 @@ export const SECTION_PAINT = {
 
 export const slugOf = (src) => (src || '').replace(/^.*\//, '').replace(/(-full)?\.webp.*$/, '');
 export const paintOf = (slug) => PAINT[slug] || ['#e3e3e4', '#131213'];
-export const thumbOf = (slug) => `./thumbs/${slug}.webp`;
 
 // Sets --paint / --ink on an element from a photo's slug.
 export function applyPaint(el, slug) {

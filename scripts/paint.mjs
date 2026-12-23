@@ -6,6 +6,7 @@
  * writes:
  *   - `src/paint-data.js`   paint + readable ink per photo, and the band order
  *   - `public/thumbs/`      small previews for the colour band and small grid
+ *   - `public/small/`       phone-sized copies (sizes in src/photo-sizes.js)
  *   - `public/marks/`       single-ink versions of the client logos
  *
  * It reads the committed images in `public/images/`, so it needs no originals.
@@ -17,10 +18,12 @@ import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import sharp from 'sharp';
+import { SMALL_BOX } from '../src/photo-sizes.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const IMAGES = join(ROOT, 'public', 'images');
 const THUMBS = join(ROOT, 'public', 'thumbs');
+const SMALL = join(ROOT, 'public', 'small');
 const MARKS = join(ROOT, 'public', 'marks');
 const INK = '#131213'; // measured from the hero photo (the Leica)
 
@@ -139,25 +142,46 @@ async function measure(file) {
 
 /* ---------- run ---------- */
 await mkdir(THUMBS, { recursive: true });
+await mkdir(SMALL, { recursive: true });
 await mkdir(MARKS, { recursive: true });
 
-const PAINT = {};
-const all = [];
-const thumbs = new Set();
-for (const key of SECTION_ORDER) {
-  for (const item of SECTIONS[key].items) {
-    const slug = item.src.replace(/^.*\/|\.webp$/g, '');
-    const m = await measure(join(IMAGES, `${slug}.webp`));
-    PAINT[slug] = [m.paint, m.ink];
-    all.push({ slug, ...m });
-    await sharp(join(IMAGES, `${slug}.webp`))
-      .resize({ width: 640, height: 640, fit: 'inside' })
-      .webp({ quality: 66 })
-      .toFile(join(THUMBS, `${slug}.webp`));
-    thumbs.add(`${slug}.webp`);
-  }
+const slugs = SECTION_ORDER.flatMap((key) =>
+  SECTIONS[key].items.map((item) => item.src.replace(/^.*\/|\.webp$/g, ''))
+);
+const all = new Array(slugs.length);
+
+async function prepare(slug) {
+  const m = await measure(join(IMAGES, `${slug}.webp`));
+  await sharp(join(IMAGES, `${slug}.webp`))
+    .resize({ width: 640, height: 640, fit: 'inside' })
+    .webp({ quality: 66 })
+    .toFile(join(THUMBS, `${slug}.webp`));
+  // From the largest file, so it is scaled down only once.
+  await sharp(join(IMAGES, `${slug}-full.webp`))
+    .resize({ ...SMALL_BOX, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 78 })
+    .toFile(join(SMALL, `${slug}.webp`));
+  return { slug, ...m };
 }
-for (const f of await readdir(THUMBS)) if (!thumbs.has(f)) await rm(join(THUMBS, f));
+
+// Four photos at a time.
+let next = 0;
+await Promise.all(
+  Array.from({ length: 4 }, async () => {
+    for (let i = next++; i < slugs.length; i = next++) all[i] = await prepare(slugs[i]);
+  })
+);
+
+const PAINT = Object.fromEntries(all.map((m) => [m.slug, [m.paint, m.ink]]));
+const thumbs = new Set(slugs.map((slug) => `${slug}.webp`));
+for (const dir of [THUMBS, SMALL])
+  for (const f of await readdir(dir)) if (!thumbs.has(f)) await rm(join(dir, f));
+
+// The photo the site opens with, for phones.
+await sharp(join(IMAGES, 'hero.webp'))
+  .resize({ width: 1200 })
+  .webp({ quality: 80 })
+  .toFile(join(SMALL, 'hero.webp'));
 
 // The band reads like a paint fan: greys from black to white, then once round
 // the colour wheel starting at the reds.

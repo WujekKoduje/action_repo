@@ -5,8 +5,13 @@
    Shows a "3 / 35" counter and the photo's caption (its <figcaption>, else alt).
 
    The viewer's walls are painted in the colour measured from the photo, so the
-   space a photo can't fill still belongs to it. */
-import { paintOf, slugOf } from './paint.js';
+   space a photo can't fill still belongs to it.
+
+   A small preview is there at once and the sharp file replaces it. The photos
+   next to it are only fetched after that, so they never slow this one down. */
+import { isSlow } from './connection.js';
+import { paintOf, photo, slugOf } from './paint.js';
+import { fileFor, thumbOf } from './photo-sizes.js';
 
 const SWIPE_MIN = 50; // px of horizontal travel that counts as a swipe
 const SIDE_SPACE = 230; // px beside the photo needed to move the bar next to it
@@ -37,6 +42,7 @@ function captionFor(img) {
 }
 
 const toShot = (img) => ({
+  img,
   full: img.dataset.full || img.currentSrc || img.src,
   alt: img.alt || '',
   caption: captionFor(img),
@@ -67,6 +73,90 @@ export function initLightbox({ root = document, getGroup }) {
     box.style.setProperty('--ar', shot.ratio.toFixed(4));
   };
 
+  /* ---- loading ---- */
+  const arrived = new Set(); // files this page has already downloaded
+  const coming = new Map(); // file -> { loader, done }, still on their way
+
+  // Resolves to whether the file arrived.
+  const fetchFile = (file) => {
+    if (arrived.has(file)) return Promise.resolve(true);
+    if (coming.has(file)) return coming.get(file).done;
+    const loader = new Image();
+    const done = new Promise((resolve) => {
+      const end = (ok) => {
+        coming.delete(file);
+        if (ok) arrived.add(file);
+        resolve(ok);
+      };
+      loader.onload = () => end(true);
+      loader.onerror = () => end(false);
+    });
+    coming.set(file, { loader, done });
+    loader.src = file;
+    return done;
+  };
+
+  // Stops downloads nobody is waiting for any more.
+  const dropFiles = (...keep) =>
+    [...coming].forEach(([file, { loader }]) => {
+      if (keep.includes(file)) return;
+      coming.delete(file);
+      loader.onload = loader.onerror = null;
+      loader.src = '';
+    });
+
+  // The largest file; on a slow connection the one that is just sharp enough.
+  const fileOf = (shot) => {
+    const p = photo(slugOf(shot.full));
+    if (!p || !isSlow()) return shot.full;
+    return fileFor(p, Math.min(window.innerWidth, window.innerHeight * shot.ratio));
+  };
+
+  // What the page already shows of this photo, else its thumbnail.
+  const previewOf = ({ img, full }) =>
+    img?.complete && img.naturalWidth ? img.currentSrc : thumbOf(slugOf(full));
+
+  const put = (file) => {
+    boxImg.src = file;
+    boxImg.style.opacity = '';
+  };
+  const blank = () => { boxImg.style.opacity = '0'; };
+
+  let turn = 0; // goes up with every photo shown, so late files know they are late
+  const show = async (shot) => {
+    const mine = ++turn;
+    const late = () => mine !== turn;
+    const file = fileOf(shot);
+    const preview = previewOf(shot);
+    dropFiles(file, preview);
+
+    if (!arrived.has(file)) {
+      let sharp = false;
+      // The photo before may stay for a blink, not on this photo's wall.
+      if (!boxImg.hasAttribute('src')) blank();
+      const wait = setTimeout(() => { if (!late()) blank(); }, 120);
+      const previewed = fetchFile(preview).then((ok) => {
+        if (late() || sharp || !ok) return;
+        clearTimeout(wait);
+        put(preview);
+      });
+      if (isSlow()) await previewed; // the whole line for the preview first
+      if (late()) return clearTimeout(wait);
+      const ok = await fetchFile(file);
+      if (!ok) await previewed; // connection lost: the preview will have to do
+      clearTimeout(wait);
+      if (late() || (!ok && arrived.has(preview))) return;
+      sharp = true;
+    }
+    put(file);
+
+    // Now the neighbours, so the arrows / swipes feel instant.
+    [index + 1, index - 1].forEach((i) => {
+      const n = shots[(i + shots.length) % shots.length];
+      if (n && n !== shot) fetchFile(isSlow() ? previewOf(n) : fileOf(n));
+    });
+  };
+
   const render = () => {
     const shot = shots[index];
     if (!shot) return;
@@ -75,15 +165,10 @@ export function initLightbox({ root = document, getGroup }) {
     box.style.setProperty('--ink', ink);
     if (themeMeta) themeMeta.content = paint;
     layout();
-    boxImg.src = shot.full;
     boxImg.alt = shot.alt;
+    show(shot);
     if (capEl) capEl.textContent = shot.caption;
     if (countEl) countEl.textContent = shots.length > 1 ? `${index + 1} / ${shots.length}` : '';
-    // Warm the neighbours so the arrows / swipes feel instant.
-    [index + 1, index - 1].forEach((i) => {
-      const n = shots[(i + shots.length) % shots.length];
-      if (n && n !== shot) new Image().src = n.full;
-    });
   };
 
   // Open the viewer on a ready list of { full, alt, caption, ratio }.
@@ -106,6 +191,8 @@ export function initLightbox({ root = document, getGroup }) {
 
   const close = () => {
     box.hidden = true;
+    turn++;
+    dropFiles();
     boxImg.removeAttribute('src');
     if (themeMeta) themeMeta.content = pageTheme;
     document.body.style.overflow = document.body.dataset.prevOverflow || '';

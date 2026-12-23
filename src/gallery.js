@@ -3,6 +3,7 @@ import { SECTIONS, SECTION_ORDER } from './gallery-data.js';
 import { initMenu } from './menu.js';
 import { initLightbox, makeOpenable } from './lightbox.js';
 import { SECTION_PAINT, applyPaint, bandOrder, bandPosition, fillBand, initBands, paintOf, slugOf, wave } from './paint.js';
+import { sizesFor, srcsetOf } from './photo-sizes.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -39,12 +40,13 @@ function buildItem(item) {
   fig.style.viewTransitionName = `photo-${slug}`;
 
   const img = document.createElement('img');
+  img.loading = 'lazy';
+  if (item.w && item.h) img.srcset = srcsetOf({ slug, ...item });
   img.src = item.src;
   if (item.full) img.dataset.full = item.full;
   img.alt = item.alt || '';
   if (item.w) img.width = item.w;
   if (item.h) img.height = item.h;
-  img.loading = 'lazy';
   img.decoding = 'async';
   makeOpenable(img);
   fig.appendChild(img);
@@ -60,6 +62,24 @@ function buildItem(item) {
   return fig;
 }
 
+// Tells the browser how wide each photo is now, so it can pick the right file.
+// Only ever upwards: a sharper file that is already here stays.
+const fitted = new WeakMap();
+function fitFiles() {
+  const images = $$('.g-item img', grid);
+  const widths = images.map((img) => img.clientWidth); // read first, then write
+  images.forEach((img, i) => {
+    if (widths[i] <= (fitted.get(img) || 0)) return;
+    fitted.set(img, widths[i]);
+    img.sizes = sizesFor(widths[i]);
+  });
+}
+let fitTimer = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(fitTimer);
+  fitTimer = setTimeout(fitFiles, 200);
+});
+
 // Applies order + size to the photos already on the page. Browsers with View
 // Transitions move each photo to its new place; the others just switch.
 function arrange({ animate = true } = {}) {
@@ -71,6 +91,7 @@ function arrange({ animate = true } = {}) {
         : SECTIONS[current].items.map((item) => slugOf(item.src));
     const figures = new Map($$('.g-item', grid).map((f) => [f.dataset.slug, f]));
     grid.append(...order.map((slug) => figures.get(slug)).filter(Boolean));
+    fitFiles();
   };
   if (animate && !reducedMotion && document.startViewTransition) document.startViewTransition(apply);
   else apply();
