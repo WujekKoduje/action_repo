@@ -19,7 +19,7 @@ const nextTitle = $('#galleryNextTitle');
 const navLinks = $$('#navLinks .nav__link');
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const phone = window.matchMedia('(max-width: 760px)').matches;
+const phone = window.matchMedia('(max-width: 760px), (min-width: 561px) and (max-height: 520px)').matches;
 const view = { order: 'set', size: phone ? 'l' : 'm' };
 let current = SECTION_ORDER[0];
 let strips = [];
