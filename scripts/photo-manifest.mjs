@@ -45,7 +45,7 @@ export const SECTIONS = {
       { file: '54289084444_d93d9a06c8_o.JPG', slug: 'automotive-11', alt: 'Grey Mercedes-AMG A45 outside modern office building', camera: 'FUJIFILM X-T3 · XF56mm F1.2', settings: '56mm · f/1.4 · 1/500s · ISO 640' },
       { file: '20260216-DSCF0464.JPG', slug: 'automotive-12', alt: 'Pink and black liveried Toyota GR Yaris in the snow by a castle', camera: 'FUJIFILM X-T3 · XF56mm F1.2', settings: '56mm · f/2 · 1/1100s · ISO 640' },
       { file: '20250826-DSCF9617.JPG', slug: 'automotive-13', alt: 'Blue Audi RS3 Sportback parked at night by K2 building', camera: 'FUJIFILM X-T3 · XF56mm F1.2', settings: '56mm · f/2.8 · 1.2s · ISO 800' },
-      { file: '20251223-L1000951.JPG', slug: 'automotive-14', alt: 'Black and white shot of Porsche Cayman GT4 RS on forest road', camera: 'LEICA Q2 · SUMMILUX 28mm F1.7', settings: '28mm · f/1.7 · 1/1000s · ISO 100' },
+      { file: '20251223-L1000951.JPG', slug: 'automotive-14', alt: 'Black and white shot of a Porsche Cayman with a rear wing on a forest road', camera: 'LEICA Q2 · SUMMILUX 28mm F1.7', settings: '28mm · f/1.7 · 1/1000s · ISO 100' },
       { file: 'image00008.jpeg', slug: 'automotive-15', alt: 'Copper Cupra badge on a dark bonnet, underground car park', camera: 'FUJIFILM X-T3 · Sigma 17-40mm F1.8 Art', settings: '24mm · f/2 · 1/200s · ISO 5000' },
       { file: 'image00009.jpeg', slug: 'automotive-16', alt: 'Cupra rear light bar and badge at dusk', camera: 'FUJIFILM X-T3 · Sigma 17-40mm F1.8 Art', settings: '40mm · f/2 · 1/200s · ISO 5000' },
       { file: 'image00007.jpeg', slug: 'automotive-18', alt: 'Cupra rear light bar under car park strip lights', camera: 'FUJIFILM X-T3 · Sigma 17-40mm F1.8 Art', settings: '40mm · f/2 · 1/200s · ISO 6400' },

@@ -139,7 +139,7 @@ export const SECTIONS = {
         "full": "./images/automotive-14-full.webp",
         "w": 1800,
         "h": 1201,
-        "alt": "Black and white shot of Porsche Cayman GT4 RS on forest road",
+        "alt": "Black and white shot of a Porsche Cayman with a rear wing on a forest road",
         "chip": "LEICA Q2 · SUMMILUX 28mm F1.7 · 28mm · f/1.7 · 1/1000s · ISO 100",
         "camera": "LEICA Q2 · SUMMILUX 28mm F1.7",
         "settings": "28mm · f/1.7 · 1/1000s · ISO 100"
