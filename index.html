@@ -13,445 +13,375 @@
   <meta property="og:image" content="https://lukaszmatysiak.art/images/hero.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lukaszmatysiak.art/" />
-  <meta name="theme-color" content="#0d0c0a" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-  <noscript>
-    <style>
-      [data-reveal], [data-kinetic], .hero__text { opacity: 1 !important; transform: none !important; }
-    </style>
-  </noscript>
+  <noscript><style>.hero__hint, .band, .reel-nav { display: none; }</style></noscript>
 </head>
 <body>
 
-  <div class="site" id="site">
+  <a class="skip" href="#automotive">Skip to the photos</a>
 
-    <nav class="nav" id="nav">
-      <div class="nav__left">
-        <button class="nav__menu-btn" type="button" data-menu-open aria-label="Open menu">
-          <span>MENU</span>
-          <span class="nav__menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-        </button>
-        <a class="nav__name" id="navName" href="#top" data-scrolltop>Łukasz Matysiak</a>
-      </div>
-      <div class="nav__links" id="navLinks">
-        <a class="nav__link" href="#automotive" data-target="automotive">AUTOMOTIVE</a>
-        <a class="nav__link" href="#portraits" data-target="portraits">PORTRAITS</a>
-        <a class="nav__link" href="#automotive-portraits" data-target="automotive-portraits">CARS &amp; PEOPLE</a>
-        <a class="nav__link" href="#products" data-target="products">PRODUCTS</a>
-        <a class="nav__link" href="#pets" data-target="pets">PETS</a>
-        <a class="nav__link" href="#camera-experience" data-target="camera-experience">CAMERA</a>
-      </div>
-      <div class="nav__actions">
-        <a class="nav__link nav__link--contact" id="navContact" href="contact.html?from=automotive">CONTACT</a>
-        <a class="nav__ig" href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @wujekbaca">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-            <circle cx="12" cy="12" r="4.2"></circle>
-            <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle>
-          </svg>
-        </a>
-      </div>
-    </nav>
-
-    <!-- Mobile menu drawer -->
-    <div class="menu" id="menu" data-open="false">
-      <div class="menu__overlay" data-menu-close></div>
-      <aside class="menu__panel" aria-label="Site menu">
-        <div class="menu__head">
-          <span>Menu</span>
-          <button class="menu__close" type="button" data-menu-close aria-label="Close menu">&times;</button>
-        </div>
-        <nav class="menu__links">
-          <a href="#automotive" data-menu-link>AUTOMOTIVE</a>
-          <a href="#portraits" data-menu-link>PORTRAITS</a>
-          <a href="#automotive-portraits" data-menu-link>CARS &amp; PEOPLE</a>
-          <a href="#products" data-menu-link>PRODUCTS</a>
-          <a href="#pets" data-menu-link>PETS</a>
-          <a href="#camera-experience" data-menu-link>CAMERA EXPERIENCE</a>
-          <a href="contact.html?from=automotive" data-menu-link id="menuContact">CONTACT</a>
-        </nav>
-        <a class="menu__ig" href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-            <circle cx="12" cy="12" r="4.2"></circle>
-            <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle>
-          </svg>
-          INSTAGRAM
-        </a>
-      </aside>
+  <nav class="nav nav--home" id="nav" aria-label="Main">
+    <a class="nav__name" id="navName" href="#top" data-scrolltop>Łukasz Matysiak</a>
+    <div class="nav__links" id="navLinks">
+      <a class="nav__link" href="#automotive" data-target="automotive">Automotive</a>
+      <a class="nav__link" href="#portraits" data-target="portraits">Portraits</a>
+      <a class="nav__link" href="#automotive-portraits" data-target="automotive-portraits">Cars &amp; People</a>
+      <a class="nav__link" href="#products" data-target="products">Products</a>
+      <a class="nav__link" href="#pets" data-target="pets">Pets</a>
     </div>
+    <div class="nav__actions">
+      <a class="nav__link nav__link--contact" id="navContact" href="contact.html?from=automotive">Contact</a>
+      <a class="nav__ig" href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @wujekbaca">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+      </a>
+      <button class="nav__menu" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </nav>
 
-    <!-- Hero -->
-    <section class="hero">
-      <img class="hero__bg" data-parallax="0.25" src="./images/hero.webp" width="2560" height="3840"
-           alt="Leica camera and lens resting in its case" fetchpriority="high" />
-      <div class="hero__scrim"></div>
-      <div class="hero__text" id="heroText">
-        <div class="hero__lead">
-          <h1 class="hero__title"><span class="hero__first">ŁUKASZ</span> <span class="hero__last">MATYSIAK</span></h1>
-        </div>
-        <div class="hero__meta">
-          <p class="hero__role">Automotive &amp; Portrait Photographer</p>
-          <p class="hero__place">Kraków, Poland</p>
-        </div>
+  <!-- Full-screen menu (phones and tablets) -->
+  <div class="menu" id="menu" data-open="false" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="menu__head">
+      <span class="nav__name">Łukasz Matysiak</span>
+      <button class="nav__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <nav class="menu__links" aria-label="Sections">
+      <a href="#automotive" data-menu-link>Automotive<span class="band" data-band="automotive" aria-hidden="true"></span></a>
+      <a href="#portraits" data-menu-link>Portraits<span class="band" data-band="portraits" aria-hidden="true"></span></a>
+      <a href="#automotive-portraits" data-menu-link>Cars &amp; People<span class="band" data-band="automotive-portraits" aria-hidden="true"></span></a>
+      <a href="#products" data-menu-link>Products<span class="band" data-band="products" aria-hidden="true"></span></a>
+      <a href="#pets" data-menu-link>Pets<span class="band" data-band="pets" aria-hidden="true"></span></a>
+      <a href="contact.html?from=automotive" data-menu-link id="menuContact">Contact</a>
+    </nav>
+    <a class="menu__ig" href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+      Instagram
+    </a>
+  </div>
+
+  <main id="site">
+
+    <!-- Hero: the Leica, and every photo in the portfolio as a band of its own colours -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero__text">
+        <h1 class="hero__title"><span>Łukasz</span> <span>Matysiak</span></h1>
+        <p class="hero__role">Automotive &amp; Portrait Photographer<br />Kraków, Poland</p>
+        <p class="hero__line" id="heroLine">Light finds the shape. The shutter keeps it.</p>
       </div>
-      <div class="hero__bar">
-        <span>Light finds the shape. The shutter keeps it.</span>
-      </div>
+      <button class="hero__frame" id="heroFrame" type="button" data-state="lead" aria-haspopup="dialog" aria-label="Open photo: Leica camera and lens resting in its case" style="--paint: #131213; --ink: #ffffff">
+        <img class="hero__lead" src="./images/hero.webp" width="2560" height="3840"
+             alt="Leica camera and lens resting in its case" fetchpriority="high" />
+        <img class="hero__shot" id="heroShot" alt="" />
+      </button>
+      <p class="hero__hint" id="heroHint">Slide along the colours to look through all 113 photos</p>
+      <div class="band band--hero" id="heroBand" role="slider" tabindex="0" aria-label="Browse all photos by colour" aria-valuemin="1" aria-valuemax="113" aria-valuenow="1"></div>
     </section>
 
-    <!-- Kinetic statement -->
-    <section class="kinetic">
-      <h2 class="kinetic__line">
-        <span data-kinetic="-1">EVERY</span>
-        <span data-kinetic="0">FRAME</span>
-        <span data-kinetic="1">MATTERS</span>
+    <!-- Kinetic statement, numbers, clients -->
+    <section class="about" aria-label="About the work">
+      <h2 class="kinetic">
+        <span data-kinetic="-1">Every</span>
+        <span data-kinetic="0">frame</span>
+        <span data-kinetic="1">matters</span>
       </h2>
-    </section>
-
-    <!-- Stats (count up on reveal) -->
-    <section class="stats">
-      <div class="stats__grid">
-        <div class="stat">
-          <p class="stat__num">10+</p>
-          <p class="stat__label">Events documented</p>
+      <p class="numbers"><b>10+</b> events documented, <b>50+</b> automotive photoshoots, <b>20+</b> portrait photoshoots and <b>5+</b> companies worked with.</p>
+      <div class="brands">
+        <p class="brands__label">Brands I’ve worked with</p>
+        <div class="brands__marquee">
+          <div class="brands__track">
+            <div class="brands__group">
+              <img style="--h: 34px" src="./marks/workstations.png" alt="Workstations" />
+              <img style="--h: 34px" src="./marks/kpr.png" alt="KPR" />
+              <img style="--h: 28px" src="./marks/byld.png" alt="BYLD Pro" />
+              <img style="--h: 42px" src="./marks/elitecars.png" alt="EliteCars Kraków" />
+              <img style="--h: 26px" src="./marks/pxn.png" alt="GM PXN" />
+              <img style="--h: 19px" src="./marks/naruczaju.png" alt="Naruczaju" />
+              <img style="--h: 58px" src="./marks/sassy.png" alt="Sassy High Heels by Klaudia" />
+              <img style="--h: 40px" src="./marks/kempson.png" alt="Kempson" />
+            </div>
+            <div class="brands__group" aria-hidden="true">
+              <img style="--h: 34px" src="./marks/workstations.png" alt="" />
+              <img style="--h: 34px" src="./marks/kpr.png" alt="" />
+              <img style="--h: 28px" src="./marks/byld.png" alt="" />
+              <img style="--h: 42px" src="./marks/elitecars.png" alt="" />
+              <img style="--h: 26px" src="./marks/pxn.png" alt="" />
+              <img style="--h: 19px" src="./marks/naruczaju.png" alt="" />
+              <img style="--h: 58px" src="./marks/sassy.png" alt="" />
+              <img style="--h: 40px" src="./marks/kempson.png" alt="" />
+            </div>
+          </div>
         </div>
-        <div class="stat">
-          <p class="stat__num">50+</p>
-          <p class="stat__label">Automotive photoshoots</p>
-        </div>
-        <div class="stat">
-          <p class="stat__num">5+</p>
-          <p class="stat__label">Companies worked with</p>
-        </div>
-        <div class="stat">
-          <p class="stat__num">20+</p>
-          <p class="stat__label">Portrait photoshoots</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Brands marquee -->
-    <section class="brands">
-      <p class="brands__label">Brands I've worked with</p>
-      <div class="brands__marquee">
-      <div class="brands__fade brands__fade--left"></div>
-      <div class="brands__fade brands__fade--right"></div>
-      <div class="brands__track">
-        <div class="brands__group">
-          <img class="brands__logo brands__logo--white" style="--h: 36px" src="./images/logo-workstations.png" alt="Workstations" />
-          <img class="brands__logo" style="--h: 40px" src="./images/logo-kpr.png" alt="KPR" />
-          <img class="brands__logo brands__logo--white" style="--h: 26px" src="./images/logo-byld.svg" alt="BYLD Pro" />
-          <img class="brands__logo" style="--h: 44px" src="./images/logo-elitecars.png" alt="EliteCars Kraków" />
-          <img class="brands__logo" style="--h: 30px" src="./images/logo-pxn.png" alt="GM PXN" />
-          <img class="brands__logo" style="--h: 26px" src="./images/logo-naruczaju.png" alt="Naruczaju" />
-          <img class="brands__logo" style="--h: 54px" src="./images/logo-sassy.png" alt="Sassy High Heels by Klaudia" />
-          <img class="brands__logo" style="--h: 34px" src="./images/logo-kempson.png" alt="Kempson" />
-        </div>
-        <div class="brands__group" aria-hidden="true">
-          <img class="brands__logo brands__logo--white" style="--h: 36px" src="./images/logo-workstations.png" alt="" />
-          <img class="brands__logo" style="--h: 40px" src="./images/logo-kpr.png" alt="" />
-          <img class="brands__logo brands__logo--white" style="--h: 26px" src="./images/logo-byld.svg" alt="" />
-          <img class="brands__logo" style="--h: 44px" src="./images/logo-elitecars.png" alt="" />
-          <img class="brands__logo" style="--h: 30px" src="./images/logo-pxn.png" alt="" />
-          <img class="brands__logo" style="--h: 26px" src="./images/logo-naruczaju.png" alt="" />
-          <img class="brands__logo" style="--h: 54px" src="./images/logo-sassy.png" alt="" />
-          <img class="brands__logo" style="--h: 34px" src="./images/logo-kempson.png" alt="" />
-        </div>
-      </div>
       </div>
     </section>
 
-    <!-- Automotive: randomized hero + preview grid -->
-    <section id="automotive" class="work work--automotive" data-lightbox>
-      <div class="work__head" data-reveal>
+    <!-- Automotive: a random photo paints the wall on every visit -->
+    <section id="automotive" class="work" data-lightbox>
+      <div class="field field--auto" id="autoWrap" data-field style="--paint: #0c141a; --ink: #ffffff">
         <h2 class="work__title">Automotive</h2>
-      </div>
-
-      <div class="auto" id="autoWrap">
-        <figure class="auto-shot">
+        <figure class="field__photo">
           <img id="autoHeroImg" src="./images/automotive-1.webp" data-full="./images/automotive-1-full.webp"
                width="1800" height="1200" loading="lazy" decoding="async" alt="White Audi RS5 rear, warehouse" />
-          <figcaption class="exif" id="autoHeroExif">FUJIFILM X-T3 · XF16-55mm F2.8<br />16mm · f/4 · 1/250s · ISO 1600</figcaption>
+          <figcaption class="cap cap--exif" id="autoHeroExif">FUJIFILM X-T3 · XF16-55mm F2.8<br />16mm · f/4 · 1/250s · ISO 1600</figcaption>
         </figure>
-        <div class="masonry" id="autoGrid">
-          <figure class="masonry__item">
-            <img src="./images/automotive-2.webp" data-full="./images/automotive-2-full.webp" width="1800" height="1200"
-                 loading="lazy" decoding="async" alt="Green Audi RS5, rusty fence" />
-            <figcaption class="cap">FUJIFILM X-T3 · XF56mm F1.2</figcaption>
-          </figure>
-          <figure class="masonry__item">
-            <img src="./images/automotive-3.webp" data-full="./images/automotive-3-full.webp" width="1800" height="1200"
-                 loading="lazy" decoding="async" alt="Range Rover at dusk" />
-            <figcaption class="cap">FUJIFILM X-T20 · XF18-55mm F2.8-4</figcaption>
-          </figure>
-          <figure class="masonry__item">
-            <img src="./images/automotive-4.webp" data-full="./images/automotive-4-full.webp" width="1800" height="1200"
-                 loading="lazy" decoding="async" alt="Black BMW E32 in dark garage" />
-            <figcaption class="cap">FUJIFILM X-T3 · XF56mm F1.2</figcaption>
-          </figure>
-          <figure class="masonry__item">
-            <img src="./images/automotive-6.webp" data-full="./images/automotive-6-full.webp" width="1800" height="1200"
-                 loading="lazy" decoding="async" alt="Neon yellow widebody BMW M3 outside modern office building" />
-            <figcaption class="cap">FUJIFILM X-T3 · XF35mm F1.4</figcaption>
-          </figure>
-          <a class="see-all" href="gallery.html?section=automotive" aria-label="See all automotive photos">
-          <span class="see-all__inner">
-            <span class="see-all__text">
-              <span class="see-all__label">See the full gallery</span>
-              <span class="see-all__count" data-count-for="automotive">27 photos</span>
-            </span>
-            <svg class="see-all__arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          </span>
-        </a>
-        </div>
       </div>
+      <div class="hang hang--auto" id="autoGrid">
+        <figure>
+          <img src="./images/automotive-2.webp" data-full="./images/automotive-2-full.webp" width="1800" height="1200"
+               loading="lazy" decoding="async" alt="Green Audi RS5, rusty fence" />
+          <figcaption class="cap">FUJIFILM X-T3 · XF56mm F1.2</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/automotive-3.webp" data-full="./images/automotive-3-full.webp" width="1800" height="1200"
+               loading="lazy" decoding="async" alt="Range Rover at dusk" />
+          <figcaption class="cap">FUJIFILM X-T20 · XF18-55mm F2.8-4</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/automotive-4.webp" data-full="./images/automotive-4-full.webp" width="1800" height="1200"
+               loading="lazy" decoding="async" alt="Black BMW E32 in dark garage" />
+          <figcaption class="cap">FUJIFILM X-T3 · XF56mm F1.2</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/automotive-6.webp" data-full="./images/automotive-6-full.webp" width="1800" height="1200"
+               loading="lazy" decoding="async" alt="Black BMW 7 Series E32 outside industrial warehouse" />
+          <figcaption class="cap">FUJIFILM X-T3 · XF35mm F1.4</figcaption>
+        </figure>
+      </div>
+      <a class="more" href="gallery.html?section=automotive">
+        <span class="band" data-band="automotive" aria-hidden="true"></span>
+        <span class="more__label">See the full gallery<span class="vh"> of automotive photos,</span></span>
+        <span class="more__count" data-count-for="automotive">27 photos</span>
+        <svg class="more__arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
     </section>
 
-    <!-- Portraits -->
-    <section id="portraits" class="work work--portraits" data-lightbox>
-      <div class="work__head" data-reveal>
+    <!-- Portraits: one row, every photo at the same height, slides sideways -->
+    <section id="portraits" class="work work--pad" data-lightbox>
+      <div class="work__head">
         <h2 class="work__title">Portraits</h2>
+        <div class="reel-nav">
+          <button type="button" data-reel="-1" aria-label="Previous portraits"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+          <button type="button" data-reel="1" aria-label="More portraits"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+        </div>
       </div>
-      <div class="masonry">
-        <figure class="masonry__item">
-          <img src="./images/portrait-1.webp" data-full="./images/portrait-1-full.webp" width="1200" height="801"
-               loading="lazy" decoding="async" alt="Portrait, woman on stone stairs in white corset" />
-          <figcaption class="cap">On the steps, quiet composure in white.</figcaption>
-        </figure>
-        <figure class="masonry__item">
+      <div class="reel" id="reel">
+        <figure>
           <img src="./images/portrait-2.webp" data-full="./images/portrait-2-full.webp" width="1200" height="1800"
                loading="lazy" decoding="async" alt="Portrait with off-shoulder white shirt" />
           <figcaption class="cap">Off-shoulder white, soft natural light.</figcaption>
         </figure>
-        <figure class="masonry__item">
-          <img src="./images/portrait-3.webp" data-full="./images/portrait-3-full.webp" width="1200" height="800"
-               loading="lazy" decoding="async" alt="Close-up portrait against teal wall" />
-          <figcaption class="cap">Close study against teal, editorial mood.</figcaption>
+        <figure class="wide">
+          <img src="./images/portrait-1.webp" data-full="./images/portrait-1-full.webp" width="1200" height="801"
+               loading="lazy" decoding="async" alt="Portrait, woman on stone stairs in white corset" />
+          <figcaption class="cap">On the steps, quiet composure in white.</figcaption>
         </figure>
-        <figure class="masonry__item">
+        <figure>
           <img src="./images/portrait-4.webp" data-full="./images/portrait-4-full.webp" width="1200" height="1800"
                loading="lazy" decoding="async" alt="Portrait in metallic dress by fence" />
           <figcaption class="cap">Metallic dress against a weathered fence.</figcaption>
         </figure>
-        <figure class="masonry__item">
+        <figure class="wide">
+          <img src="./images/portrait-3.webp" data-full="./images/portrait-3-full.webp" width="1200" height="800"
+               loading="lazy" decoding="async" alt="Close-up portrait against teal wall" />
+          <figcaption class="cap">Close study against teal, editorial mood.</figcaption>
+        </figure>
+        <figure class="wide">
           <img src="./images/portrait-5.webp" data-full="./images/portrait-5-full.webp" width="1200" height="801"
                loading="lazy" decoding="async" alt="Portrait, dramatic shadow across face" />
           <figcaption class="cap">Dramatic shadow play across the face.</figcaption>
         </figure>
-        <a class="see-all" href="gallery.html?section=portraits" aria-label="See all portrait photos">
-          <span class="see-all__inner">
-            <span class="see-all__text">
-              <span class="see-all__label">See the full gallery</span>
-              <span class="see-all__count" data-count-for="portraits">38 photos</span>
-            </span>
-            <svg class="see-all__arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          </span>
-        </a>
       </div>
+      <a class="more" href="gallery.html?section=portraits">
+        <span class="band" data-band="portraits" aria-hidden="true"></span>
+        <span class="more__label">See the full gallery<span class="vh"> of portrait photos,</span></span>
+        <span class="more__count" data-count-for="portraits">38 photos</span>
+        <svg class="more__arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
     </section>
 
-    <!-- Cars & People -->
-    <section id="automotive-portraits" class="work work--cars" data-lightbox>
-      <div class="work__head" data-reveal>
+    <!-- Cars & People: the whole section hangs on the studio's navy -->
+    <section id="automotive-portraits" class="work" data-lightbox>
+      <div class="field field--cars" data-field="cars-5" style="--paint: #162851; --ink: #ffffff">
         <h2 class="work__title">Cars &amp; People</h2>
-      </div>
-      <div class="masonry">
-        <figure class="masonry__item">
+        <figure class="field__photo">
           <img src="./images/cars-5.webp" data-full="./images/cars-5-full.webp" width="1200" height="800"
                loading="lazy" decoding="async" alt="Woman kneeling in smoke beside red Audi S3 in studio" />
           <figcaption class="cap">Studio smoke, red Audi S3.</figcaption>
         </figure>
-        <figure class="masonry__item">
-          <img src="./images/cars-1.webp" data-full="./images/cars-1-full.webp" width="1200" height="800"
-               loading="lazy" decoding="async" alt="Blue BMW M2 drifting through smoke on a forest road" />
-          <figcaption class="cap">Blue M2, sideways through the smoke.</figcaption>
-        </figure>
-        <figure class="masonry__item">
-          <img src="./images/cars-2.webp" data-full="./images/cars-2-full.webp" width="1200" height="800"
-               loading="lazy" decoding="async" alt="Portrait in pink tracksuit with green Audi RS5" />
-          <figcaption class="cap">Pink tracksuit against a green RS5.</figcaption>
-        </figure>
-        <figure class="masonry__item">
-          <img src="./images/cars-3.webp" data-full="./images/cars-3-full.webp" width="1200" height="800"
-               loading="lazy" decoding="async" alt="Portrait with green Audi RS5" />
-          <figcaption class="cap">Studio-style portrait beside the green RS5.</figcaption>
-        </figure>
-        <a class="see-all" href="gallery.html?section=automotive-portraits" aria-label="See all cars &amp; people photos">
-          <span class="see-all__inner">
-            <span class="see-all__text">
-              <span class="see-all__label">See the full gallery</span>
-              <span class="see-all__count" data-count-for="automotive-portraits">24 photos</span>
-            </span>
-            <svg class="see-all__arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          </span>
-        </a>
+        <div class="field__row">
+          <figure>
+            <img src="./images/cars-1.webp" data-full="./images/cars-1-full.webp" width="1200" height="800"
+                 loading="lazy" decoding="async" alt="Blue BMW M2 drifting through smoke on a forest road" />
+            <figcaption class="cap">Blue M2, sideways through the smoke.</figcaption>
+          </figure>
+          <figure>
+            <img src="./images/cars-2.webp" data-full="./images/cars-2-full.webp" width="1200" height="800"
+                 loading="lazy" decoding="async" alt="Portrait in pink tracksuit with green Audi RS5" />
+            <figcaption class="cap">Pink tracksuit against a green RS5.</figcaption>
+          </figure>
+          <figure>
+            <img src="./images/cars-3.webp" data-full="./images/cars-3-full.webp" width="1200" height="800"
+                 loading="lazy" decoding="async" alt="Portrait with green Audi RS5" />
+            <figcaption class="cap">Studio-style portrait beside the green RS5.</figcaption>
+          </figure>
+        </div>
       </div>
+      <a class="more" href="gallery.html?section=automotive-portraits">
+        <span class="band" data-band="automotive-portraits" aria-hidden="true"></span>
+        <span class="more__label">See the full gallery<span class="vh"> of cars &amp; people photos,</span></span>
+        <span class="more__count" data-count-for="automotive-portraits">24 photos</span>
+        <svg class="more__arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
     </section>
 
-    <!-- Products -->
-    <section id="products" class="work work--products" data-lightbox>
-      <div class="work__head" data-reveal>
+    <!-- Products: one composed row -->
+    <section id="products" class="work work--pad" data-lightbox>
+      <div class="work__head">
         <h2 class="work__title">Products</h2>
       </div>
-      <div class="masonry-flex">
-        <div class="masonry-flex__col">
-          <figure class="masonry__item">
-            <img src="./images/product-6.webp" data-full="./images/product-6-full.webp" width="1200" height="1800"
-                 loading="lazy" decoding="async" alt="Black folding knife, blade open against dark wood background" />
-          </figure>
-          <figure class="masonry__item">
-            <img src="./images/product-1.webp" data-full="./images/product-1-full.webp" width="1200" height="799"
-                 loading="lazy" decoding="async" alt="Aluminum profile close-up on BYLD production line" />
-          </figure>
-        </div>
-        <div class="masonry-flex__col">
-          <figure class="masonry__item">
-            <img src="./images/product-8.webp" data-full="./images/product-8-full.webp" width="1200" height="1800"
-                 loading="lazy" decoding="async" alt="Leica camera resting in its box, overhead view" />
-          </figure>
-          <figure class="masonry__item">
-            <img src="./images/product-13.webp" data-full="./images/product-13-full.webp" width="1200" height="800"
-                 loading="lazy" decoding="async" alt="White BMW 1 Series, front wheel and splitter detail" />
-          </figure>
-        </div>
-        <div class="masonry-flex__col">
-          <figure class="masonry__item">
-            <img src="./images/product-11.webp" data-full="./images/product-11-full.webp" width="1200" height="1800"
-                 loading="lazy" decoding="async" alt="Gold ring with black onyx stone on textured fabric" />
-          </figure>
-          <a class="see-all" href="gallery.html?section=products" aria-label="See all product photos">
-          <span class="see-all__inner">
-            <span class="see-all__text">
-              <span class="see-all__label">See the full gallery</span>
-              <span class="see-all__count" data-count-for="products">15 photos</span>
-            </span>
-            <svg class="see-all__arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          </span>
-        </a>
-        </div>
+      <div class="hang hang--products">
+        <figure class="tall">
+          <img src="./images/product-6.webp" data-full="./images/product-6-full.webp" width="1200" height="1800"
+               loading="lazy" decoding="async" alt="Black folding knife, blade open against dark wood background" />
+        </figure>
+        <figure class="wide wide--a">
+          <img src="./images/product-1.webp" data-full="./images/product-1-full.webp" width="1200" height="799"
+               loading="lazy" decoding="async" alt="Aluminum profile close-up on BYLD production line" />
+        </figure>
+        <figure class="tall">
+          <img src="./images/product-8.webp" data-full="./images/product-8-full.webp" width="1200" height="1800"
+               loading="lazy" decoding="async" alt="Leica camera resting in its box, overhead view" />
+        </figure>
+        <figure class="wide wide--b">
+          <img src="./images/product-13.webp" data-full="./images/product-13-full.webp" width="1200" height="800"
+               loading="lazy" decoding="async" alt="White BMW 1 Series, front wheel and splitter detail" />
+        </figure>
+        <figure class="tall tall--last">
+          <img src="./images/product-11.webp" data-full="./images/product-11-full.webp" width="1200" height="1800"
+               loading="lazy" decoding="async" alt="Gold ring with black onyx stone on textured fabric" />
+        </figure>
       </div>
+      <a class="more" href="gallery.html?section=products">
+        <span class="band" data-band="products" aria-hidden="true"></span>
+        <span class="more__label">See the full gallery<span class="vh"> of product photos,</span></span>
+        <span class="more__count" data-count-for="products">15 photos</span>
+        <svg class="more__arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
     </section>
 
-    <!-- Pets -->
-    <section id="pets" class="work work--pets" data-lightbox>
-      <div class="work__head" data-reveal>
+    <!-- Pets: on the cat's own colour -->
+    <section id="pets" class="work" data-lightbox>
+      <div class="field field--pets" data-field="pets-3" style="--paint: #bf8b68; --ink: #131213">
         <h2 class="work__title">Pets</h2>
-      </div>
-      <div class="masonry-flex">
-        <div class="masonry-flex__col">
-          <figure class="masonry__item">
-            <img src="./images/pets-1.webp" data-full="./images/pets-1-full.webp" width="1200" height="1800"
-                 loading="lazy" decoding="async" alt="Cream British Shorthair cat resting paws on white shelf, Rebel poster behind" />
-          </figure>
-          <figure class="masonry__item">
-            <img src="./images/pets-2.webp" data-full="./images/pets-2-full.webp" width="1200" height="800"
-                 loading="lazy" decoding="async" alt="Cream cat looking up from white shelf, overhead view" />
-          </figure>
-        </div>
-        <div class="masonry-flex__col">
-          <figure class="masonry__item">
+        <div class="hang hang--pets">
+          <figure class="lead">
             <img src="./images/pets-3.webp" data-full="./images/pets-3-full.webp" width="1200" height="1800"
                  loading="lazy" decoding="async" alt="Cream cat with grumpy expression on shelf" />
           </figure>
-          <figure class="masonry__item">
+          <figure class="wide">
+            <img src="./images/pets-2.webp" data-full="./images/pets-2-full.webp" width="1200" height="800"
+                 loading="lazy" decoding="async" alt="Cream cat looking up from white shelf, overhead view" />
+          </figure>
+          <figure class="wide">
             <img src="./images/pets-9.webp" data-full="./images/pets-9-full.webp" width="1200" height="800"
                  loading="lazy" decoding="async" alt="Black cocker spaniel standing in grass beside a green wooden fence" />
           </figure>
-        </div>
-        <div class="masonry-flex__col">
-          <figure class="masonry__item">
+          <figure class="tall">
+            <img src="./images/pets-1.webp" data-full="./images/pets-1-full.webp" width="1200" height="1800"
+                 loading="lazy" decoding="async" alt="Cream British Shorthair cat resting paws on white shelf, Rebel poster behind" />
+          </figure>
+          <figure class="tall">
             <img src="./images/pets-4.webp" data-full="./images/pets-4-full.webp" width="1200" height="1800"
                  loading="lazy" decoding="async" alt="Black cocker spaniel looking up at golden hour, tongue out" />
           </figure>
-          <a class="see-all" href="gallery.html?section=pets" aria-label="See all pet photos">
-          <span class="see-all__inner">
-            <span class="see-all__text">
-              <span class="see-all__label">See the full gallery</span>
-              <span class="see-all__count" data-count-for="pets">9 photos</span>
-            </span>
-            <svg class="see-all__arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          </span>
-        </a>
         </div>
       </div>
+      <a class="more" href="gallery.html?section=pets">
+        <span class="band" data-band="pets" aria-hidden="true"></span>
+        <span class="more__label">See the full gallery<span class="vh"> of pet photos,</span></span>
+        <span class="more__count" data-count-for="pets">9 photos</span>
+        <svg class="more__arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
     </section>
 
-    <!-- Camera Experience -->
-    <section id="camera-experience" class="work work--camera">
-      <div class="work__head" data-reveal>
-        <h2 class="work__title">Camera Experience</h2>
-      </div>
-      <div class="camera-card-wrap">
+    <!-- Camera Experience: hidden from the home page for now, linked from the footer.
+         To bring it back, uncomment this section (black camera on the yellow of the M3)
+         and add its links to the nav and menu again. The model credit goes with it.
+    <section id="camera-experience" class="work">
+      <div class="field field--camera" data-field="automotive-8" style="--paint: #dde82d; --ink: #131213">
         <a class="camera-card" href="camera.html">
+          <h2 class="work__title">Camera Experience</h2>
           <span class="camera-card__media">
-            <img src="./images/camera-still.webp" width="1000" height="753" loading="lazy" decoding="async" alt="" />
+            <img data-parallax="0.25" src="./images/camera-still.webp" width="1000" height="753" loading="lazy" decoding="async" alt="" />
           </span>
           <span class="camera-card__body">
             <span class="camera-card__title">Turn the camera around</span>
             <span class="camera-card__text">An interactive 3D Canon EOS 5D Mark IV. Rotate it, wake its screen and flip through frames shot around Kraków.</span>
-            <span class="camera-card__cta">Open Camera Experience
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-            </span>
+            <span class="btn">Open Camera Experience</span>
           </span>
         </a>
         <p class="camera-credit">3D model “Canon EOS 5D Mark IV” by RAW (sketchfab.com/ocbsketch), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
       </div>
     </section>
+    -->
 
     <!-- Contact -->
     <section id="contact" class="contact">
-      <h2 class="contact__title" data-reveal>Have a shoot in mind?</h2>
-      <p class="contact__sign" data-reveal style="--reveal-delay: 0.1s">Tell me about the shoot or the session — I'll get back to you as soon as I can.</p>
-      <a class="contact__cta" data-reveal style="--reveal-delay: 0.2s" href="contact.html?from=contact">Send a message</a>
-      <a class="contact__ig" data-reveal style="--reveal-delay: 0.3s" href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle></svg>
-        or find me on Instagram — @wujekbaca
-      </a>
+      <h2 class="contact__title">Have a shoot in mind?</h2>
+      <div class="contact__side">
+        <p class="contact__sign">Tell me about the shoot or the session — I'll get back to you as soon as I can.</p>
+        <a class="btn" href="contact.html?from=contact">Send a message</a>
+        <a class="contact__ig" href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+          <span>or find me on Instagram — @wujekbaca</span>
+        </a>
+      </div>
     </section>
 
-    <footer class="footer">
-      <div class="footer__grid">
-        <div class="footer__col">
-          <span class="footer__brand">Łukasz Matysiak</span>
-          <span class="footer__tag">Photography — Kraków, Poland</span>
-        </div>
-        <div class="footer__col">
-          <span class="footer__heading">Sections</span>
-          <a class="footer__link" href="#automotive">Automotive</a>
-          <a class="footer__link" href="#portraits">Portraits</a>
-          <a class="footer__link" href="#automotive-portraits">Cars &amp; People</a>
-        </div>
-        <div class="footer__col">
-          <span class="footer__heading">More</span>
-          <a class="footer__link" href="#products">Products</a>
-          <a class="footer__link" href="#pets">Pets</a>
-          <a class="footer__link" href="camera.html">Camera Experience</a>
-        </div>
-        <div class="footer__col">
-          <span class="footer__heading">Get in touch</span>
-          <a class="footer__link" href="contact.html?from=contact">Contact form</a>
-          <a class="footer__link" href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer">@wujekbaca</a>
-        </div>
-      </div>
-      <div class="footer__bar">
-        <span class="footer__copy">&copy; 2026 Łukasz Matysiak. All rights reserved.</span>
-        <button class="footer__top" type="button" data-scrolltop aria-label="Back to top">
-          BACK TO TOP
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        </button>
-      </div>
-    </footer>
+  </main>
 
-  </div>
+  <footer class="footer">
+    <span class="band band--line" data-band="" aria-hidden="true"></span>
+    <div class="footer__grid">
+      <div class="footer__col">
+        <span class="footer__brand">Łukasz Matysiak</span>
+        <span>Photography — Kraków, Poland</span>
+      </div>
+      <nav class="footer__col" aria-label="Sections">
+        <a href="#automotive">Automotive</a>
+        <a href="#portraits">Portraits</a>
+        <a href="#automotive-portraits">Cars &amp; People</a>
+      </nav>
+      <nav class="footer__col" aria-label="More">
+        <a href="#products">Products</a>
+        <a href="#pets">Pets</a>
+        <a href="camera.html">Camera Experience</a>
+      </nav>
+      <div class="footer__col">
+        <a href="contact.html?from=contact">Contact form</a>
+        <a href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer">@wujekbaca</a>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <span>&copy; 2026 Łukasz Matysiak. All rights reserved.</span>
+      <button class="footer__top" type="button" data-scrolltop>
+        Back to top
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+  </footer>
 
-  <!-- Lightbox -->
+  <!-- Photo viewer -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-    <button class="lightbox__close" id="lbClose" type="button" aria-label="Close preview"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
-    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Previous image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
     <img class="lightbox__img" id="lbImg" alt="" />
-    <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Next image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
-    <div class="lightbox__meta"><span class="lightbox__cap" id="lbCap"></span><span class="lightbox__count" id="lbCount" aria-live="polite"></span></div>
+    <div class="lightbox__bar">
+      <span class="lightbox__cap" id="lbCap"></span>
+      <span class="lightbox__count" id="lbCount" aria-live="polite"></span>
+      <span class="lightbox__controls">
+        <button id="lbPrev" type="button" aria-label="Previous image"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+        <button id="lbNext" type="button" aria-label="Next image"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+        <button id="lbClose" type="button" aria-label="Close preview"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+      </span>
+    </div>
   </div>
 
   <script type="module" src="/src/main.js"></script>

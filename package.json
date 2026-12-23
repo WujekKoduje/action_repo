@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vite build && node scripts/smoke.mjs",
-    "optimize:images": "node scripts/optimize-images.mjs"
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "postoptimize:images": "npm run paint",
+    "paint": "node scripts/paint.mjs"
   },
   "devDependencies": {
     "sharp": "^0.35.5",

@@ -2,6 +2,7 @@ import './styles.css';
 import { SECTIONS, SECTION_ORDER } from './gallery-data.js';
 import { initMenu } from './menu.js';
 import { initLightbox, makeOpenable } from './lightbox.js';
+import { SECTION_PAINT, applyPaint, bandOrder, bandPosition, fillBand, initBands, paintOf, slugOf, wave } from './paint.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -9,9 +10,19 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const grid = $('#galleryGrid');
 const titleEl = $('#galleryTitle');
 const countEl = $('#galleryCount');
+const band = $('#galleryBand');
+const tools = $('#galleryTools');
 const backTop = $('#backTop');
 const backBottom = $('#backBottom');
+const next = $('#galleryNext');
+const nextTitle = $('#galleryNextTitle');
 const navLinks = $$('#navLinks .nav__link');
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = window.matchMedia('(max-width: 760px)').matches;
+const view = { order: 'set', size: phone ? 'l' : 'm' };
+let current = SECTION_ORDER[0];
+let strips = [];
 
 function sectionFromUrl() {
   const key = new URLSearchParams(location.search).get('section');
@@ -19,8 +30,13 @@ function sectionFromUrl() {
 }
 
 function buildItem(item) {
+  const slug = slugOf(item.src);
   const fig = document.createElement('figure');
   fig.className = 'g-item';
+  fig.dataset.slug = slug;
+  applyPaint(fig, slug);
+  fig.style.setProperty('--ar', ((item.w || 3) / (item.h || 2)).toFixed(4));
+  fig.style.viewTransitionName = `photo-${slug}`;
 
   const img = document.createElement('img');
   img.src = item.src;
@@ -44,21 +60,52 @@ function buildItem(item) {
   return fig;
 }
 
+// Applies order + size to the photos already on the page. Browsers with View
+// Transitions move each photo to its new place; the others just switch.
+function arrange({ animate = true } = {}) {
+  const apply = () => {
+    grid.dataset.size = view.size;
+    const order =
+      view.order === 'colour'
+        ? bandOrder(current)
+        : SECTIONS[current].items.map((item) => slugOf(item.src));
+    const figures = new Map($$('.g-item', grid).map((f) => [f.dataset.slug, f]));
+    grid.append(...order.map((slug) => figures.get(slug)).filter(Boolean));
+  };
+  if (animate && !reducedMotion && document.startViewTransition) document.startViewTransition(apply);
+  else apply();
+}
+
 function render(key) {
+  current = key;
   const section = SECTIONS[key];
   document.title = `${section.title} — Łukasz Matysiak Photography`;
   titleEl.textContent = section.title;
   countEl.textContent = `${section.items.length} photos`;
 
   grid.replaceChildren(...section.items.map(buildItem));
+  arrange({ animate: false });
+  strips = fillBand(band, bandOrder(key));
 
   const back = `index.html#${key}`;
   if (backTop) backTop.href = back;
   if (backBottom) backBottom.href = back;
 
-  navLinks.forEach((a) =>
-    a.classList.toggle('nav__link--active', a.dataset.target === key)
-  );
+  const following = SECTION_ORDER[(SECTION_ORDER.indexOf(key) + 1) % SECTION_ORDER.length];
+  if (next) {
+    next.href = `gallery.html?section=${following}`;
+    next.style.setProperty('--mark', paintOf(SECTION_PAINT[following])[0]);
+    nextTitle.textContent = SECTIONS[following].title;
+  }
+  tools?.style.setProperty('--mark', paintOf(SECTION_PAINT[key])[0]);
+
+  navLinks.forEach((a) => {
+    const on = a.dataset.target === key;
+    a.classList.toggle('nav__link--active', on);
+    if (on) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+    if (a.dataset.target) a.style.setProperty('--mark', paintOf(SECTION_PAINT[a.dataset.target])[0]);
+  });
 }
 
 function go(key, { push = true } = {}) {
@@ -67,10 +114,11 @@ function go(key, { push = true } = {}) {
   render(key);
 }
 
-// Intercept in-page section links (nav + drawer) for instant switching;
-// they keep working as plain links if this script fails to load.
+// Intercept in-page section links (nav, menu, next gallery) for instant
+// switching; they keep working as plain links if this script fails to load.
 $$('a[href*="gallery.html?section="]').forEach((a) => {
   a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // new tab / window
     const key = new URL(a.href).searchParams.get('section');
     if (!SECTIONS[key]) return;
     e.preventDefault();
@@ -80,7 +128,31 @@ $$('a[href*="gallery.html?section="]').forEach((a) => {
 
 window.addEventListener('popstate', () => go(sectionFromUrl(), { push: false }));
 
+if (tools) {
+  tools.hidden = false;
+  // Also undoes a choice the browser may have restored on reload.
+  $$('input', tools).forEach((input) => {
+    input.checked = view[input.name] === input.value;
+  });
+  tools.addEventListener('change', (e) => {
+    view[e.target.name] = e.target.value;
+    arrange();
+  });
+}
+
 initMenu();
+initBands();
 initLightbox({ getGroup: () => $$('#galleryGrid img') });
+
+// The band is a colour index of the page below: click a strip to open its photo.
+const stripAt = (e) => bandPosition(band, strips.length, e.clientX);
+band.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'mouse') wave(strips, stripAt(e) - 0.5);
+});
+band.addEventListener('pointerleave', () => wave(strips, null));
+band.addEventListener('click', (e) => {
+  const slug = bandOrder(current)[Math.floor(stripAt(e))];
+  $(`.g-item[data-slug="${slug}"] img`, grid)?.click();
+});
 
 render(sectionFromUrl());

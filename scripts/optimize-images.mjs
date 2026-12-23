@@ -201,12 +201,15 @@ async function run() {
   }
 
   // ---- Favicon -----------------------------------------------------
+  // The colour band in small: six strips in the paint of six photos.
   const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#0d0c0a"/>
-  <g fill="none" stroke="#d98a4b" stroke-width="2">
-    <circle cx="16" cy="16" r="9"/>
-    <path d="M16 7l4.5 7.8M25 16l-9 0M20.5 24.2l-4.5-7.8M7 16l9 0M11.5 24.2l4.5-7.8M11.5 7.8l4.5 7.8"/>
-  </g>
+  <rect width="32" height="32" fill="#fff"/>
+  <path fill="#141d24" d="M2 20h5v10h-5z"/>
+  <path fill="#c41b20" d="M7 14h5v16h-5z"/>
+  <path fill="#dde82d" d="M12 4h5v26h-5z"/>
+  <path fill="#1887b9" d="M17 9h5v21h-5z"/>
+  <path fill="#e233aa" d="M22 15h5v15h-5z"/>
+  <path fill="#bf8b68" d="M27 21h3v9h-3z"/>
 </svg>\n`;
   if (!DATA_ONLY) {
     await writeFile(join(REPO_ROOT, 'public', 'favicon.svg'), favicon, 'utf8');

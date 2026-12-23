@@ -1,12 +1,14 @@
 /* ============================================================
-   Camera Experience — standalone art direction (own fonts, own palette).
-   Deliberately does NOT load the shared styles.css.
+   Camera Experience — a black camera on a seamless of the M3's yellow.
+   Standalone: does not load the shared styles.css.
    ============================================================ */
 
 @import './fonts-camera.css';
 
 :root {
-  --cam-accent: #d9a25c;
+  --paint: #dde82d; /* measured from automotive-8 (scripts/paint.mjs) */
+  --ink: #131213;
+  --gutter: clamp(20px, 2.8vw, 48px);
 }
 
 *,
@@ -21,24 +23,25 @@
 
 body {
   margin: 0;
-  background: #050506;
+  background: var(--paint);
+  color: var(--ink);
+  font-family: 'Archivo', system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--cam-accent);
+  color: inherit;
 }
 
-a:hover {
-  color: #eab878;
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
-.mono {
-  font-family: 'Space Mono', monospace;
-}
-
-@keyframes breathe {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 1; }
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
 }
 
 @keyframes ringPulse {
@@ -49,7 +52,6 @@ a:hover {
 .cam {
   position: relative;
   width: 100%;
-  font-family: 'Space Grotesk', system-ui, sans-serif;
 }
 
 /* The stage is fixed; the tall spacer below provides the scroll range that
@@ -58,22 +60,11 @@ a:hover {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: radial-gradient(ellipse 72% 58% at 50% 44%, #15161b 0%, #0a0b0d 55%, #030304 100%);
+  background: var(--paint);
 }
 
 .cam__scroll {
   height: 400vh;
-}
-
-.cam__glow {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 900px;
-  height: 660px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  background: radial-gradient(ellipse, #d9a25c1c 0%, #d9a25c09 44%, transparent 72%);
 }
 
 .cam__canvas {
@@ -95,25 +86,15 @@ a:hover {
   position: absolute;
   left: 50%;
   top: 50%;
+  width: max-content;
+  max-width: min(86vw, 380px);
   transform: translate(-50%, -50%);
   text-align: center;
-}
-
-.cam__loading {
-  font-size: 11px;
-  letter-spacing: 0.24em;
-  color: #6e7178;
-}
-
-.cam__failed {
-  max-width: 380px;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: #9a9ca3;
-  line-height: 1.7;
+  font-weight: 500;
 }
 
 /* ---------- Hotspots (rings over the camera's real controls) ---------- */
+/* The rings sit on the black body, so they wear the wall's yellow. */
 .hot {
   appearance: none;
   background: none;
@@ -122,7 +103,7 @@ a:hover {
   font: inherit;
   position: absolute;
   cursor: pointer;
-  color: var(--cam-accent);
+  color: var(--paint);
   border-radius: 50%;
   width: 68px;
   height: 68px;
@@ -132,16 +113,11 @@ a:hover {
   transition: opacity 0.35s ease;
 }
 
-.hot:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-
 .hot span {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 2px solid currentColor;
+  border: 2.5px solid currentColor;
 }
 
 .hot span + span {
@@ -152,50 +128,45 @@ a:hover {
 /* ---------- Text overlays ---------- */
 .cam__hero {
   position: absolute;
-  top: 60px;
-  left: 50%;
-  width: min(90%, 580px);
-  transform: translateX(-50%);
-  text-align: center;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 76px var(--gutter) 0;
   pointer-events: none;
   transition: opacity 0.25s linear;
 }
 
-.cam__kicker {
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  color: var(--cam-accent);
-  margin-bottom: 12px;
-}
-
 .cam__title {
-  margin: 0;
-  font-size: 46px;
-  font-weight: 500;
-  color: #f4f2ee;
-  letter-spacing: -0.015em;
+  margin: 0 0 0 -0.04em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.3em;
+  font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
 }
 
 .cam__hint {
   position: absolute;
-  bottom: 110px;
+  bottom: 96px;
   left: 50%;
   transform: translateX(-50%);
-  text-align: center;
   pointer-events: none;
   transition: opacity 0.4s ease;
 }
 
 .cam__hint-text {
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  color: var(--cam-accent);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   white-space: nowrap;
 }
 
 .cam__cue {
   position: absolute;
-  bottom: 34px;
+  bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
   transition: opacity 0.3s ease;
@@ -207,88 +178,58 @@ a:hover {
   background: none;
   margin: 0;
   font: inherit;
+  font-weight: 500;
   color: inherit;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
-  padding: 12px 22px;
+  gap: 4px;
+  padding: 8px 22px;
   min-height: 44px;
-}
-
-.cam__cue-text {
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  color: #7c7f87;
+  white-space: nowrap;
 }
 
 .cam__cue svg {
-  animation: breathe 2.2s ease-in-out infinite;
+  animation: nudge 2.2s ease-in-out infinite;
 }
 
 .cam__credit {
   position: absolute;
-  left: 24px;
+  left: var(--gutter);
   bottom: 20px;
-  text-align: left;
+  max-width: 30%;
+  font-size: 0.8125rem;
+  line-height: 1.45;
 }
 
 .cam__site {
-  font-size: 12px;
-  color: #9a9ca3;
-  letter-spacing: 0.1em;
+  font-weight: 600;
 }
 
 /* CC BY 4.0 credit for the 3D model — a licence requirement, so it is always
-   legible (≥4.5:1 against the stage; it used to sit at ~1.5:1 until hovered,
-   which on a phone means never). Small and out of the way, not hidden. */
-.attr {
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  line-height: 1.5;
-  margin-top: 5px;
-  color: #8b8f98;
-}
-
+   readable, never hover-only. */
 .attr a {
-  color: var(--cam-accent);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.attr a:hover {
-  color: #eab878;
-}
-
-.attr a:focus-visible {
-  outline: 2px solid var(--cam-accent);
-  outline-offset: 2px;
-}
-
 .cam-back {
   position: fixed;
-  top: 22px;
-  left: 24px;
+  top: 10px;
+  left: var(--gutter);
   z-index: 60;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: 'Space Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: #d8d3c8;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 500;
   text-decoration: none;
-  background: rgba(5, 5, 6, 0.55);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  padding: 10px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.cam-back:hover {
-  color: #f4f2ee;
-  border-color: rgba(255, 255, 255, 0.3);
+.cam-back:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .cam-noscript {
@@ -300,39 +241,37 @@ a:hover {
   justify-content: center;
   padding: 24px;
   text-align: center;
-  background: #050506;
-  color: #9a9ca3;
-  font-family: 'Space Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  line-height: 1.7;
+  background: var(--paint);
+}
+
+@media (max-width: 760px) {
+  .cam__hero {
+    padding-top: 66px;
+  }
+  .cam__title {
+    font-size: clamp(2.5rem, 12.4vw, 4rem);
+  }
+  .cam__title span {
+    flex: 0 0 100%;
+  }
+  .cam__hint {
+    bottom: 150px;
+  }
+  .cam__hint-text {
+    font-size: 1.125rem;
+  }
+  .cam__cue {
+    bottom: 88px;
+  }
+  .cam__credit {
+    right: var(--gutter);
+    bottom: 12px;
+    max-width: none;
+    text-align: center;
+  }
 }
 
 @media (max-width: 680px) {
-  .cam__hero {
-    top: 78px;
-    width: 92%;
-  }
-  .cam__title {
-    font-size: 29px;
-  }
-  /* Lifted a little: the licence credit below is now legible, so it takes more room. */
-  .cam__hint {
-    bottom: 158px;
-  }
-  .cam__cue {
-    bottom: 92px;
-  }
-  .cam__cue-text {
-    white-space: nowrap;
-  }
-  .cam__credit {
-    left: 14px;
-    right: 14px;
-    bottom: 12px;
-    text-align: center;
-    line-height: 1.5;
-  }
   .hot {
     width: 104px !important;
     height: 104px !important;
@@ -340,14 +279,22 @@ a:hover {
   }
   .hot span {
     inset: 18px;
-    border-width: 2.5px;
   }
-  .cam-back {
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 9px 14px;
-    font-size: 11px;
+}
+
+/* A phone on its side: the title would sit on the camera. */
+@media (min-width: 561px) and (max-height: 520px) {
+  .cam__hero {
+    padding-top: 54px;
+  }
+  .cam__title {
+    font-size: 2rem;
+  }
+  .cam__hint {
+    bottom: 58px;
+  }
+  .cam__cue {
+    bottom: 4px;
   }
 }
 
