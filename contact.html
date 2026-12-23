@@ -9,11 +9,16 @@
   <meta property="og:title" content="Contact — Łukasz Matysiak Photography" />
   <meta property="og:description" content="Get in touch about a shoot or session in Kraków, Poland." />
   <meta property="og:url" content="https://lukaszmatysiak.art/contact.html" />
-  <meta property="og:image" content="https://lukaszmatysiak.art/images/hero.webp" />
+  <meta property="og:image" content="https://lukaszmatysiak.art/share/home.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Leica camera and lens resting in its case" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lukaszmatysiak.art/contact.html" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Łukasz Matysiak" />
 </head>
 <body>
 
@@ -82,29 +87,32 @@
     </section>
 
     <section id="contactFormSection" aria-label="Contact form">
-      <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="68d89ef4-78b9-40da-bb04-23c788adea10" />
         <input type="hidden" name="subject" value="New message — lukaszmatysiak.art contact form" />
         <input type="hidden" name="from_name" value="Wujek Baca portfolio site" />
         <input type="hidden" name="redirect" value="https://lukaszmatysiak.art/contact.html?sent=1" />
         <input class="form__botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-        <label class="form__field">
-          <span class="form__label">Name</span>
-          <input class="form__input" type="text" name="name" required autocomplete="name" placeholder="Your name" />
-        </label>
-        <label class="form__field">
-          <span class="form__label">Email</span>
-          <input class="form__input" type="email" name="email" required autocomplete="email" placeholder="you@email.com" />
-        </label>
+        <div class="form__field">
+          <label class="form__label" for="fieldName">Name</label>
+          <input class="form__input" id="fieldName" type="text" name="name" required autocomplete="name" placeholder="Your name" aria-describedby="nameProblem" />
+          <p class="form__problem" id="nameProblem" hidden></p>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="fieldEmail">Email</label>
+          <input class="form__input" id="fieldEmail" type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-describedby="emailProblem" />
+          <p class="form__problem" id="emailProblem" hidden></p>
+        </div>
         <label class="form__field">
           <span class="form__label">Phone (optional)</span>
           <input class="form__input" type="tel" name="phone" autocomplete="tel" placeholder="+48 ..." />
         </label>
-        <label class="form__field">
-          <span class="form__label">Message</span>
-          <textarea class="form__input form__textarea" name="message" required rows="5" placeholder="Tell me about your project or the shoot you have in mind..."></textarea>
-        </label>
+        <div class="form__field">
+          <label class="form__label" for="fieldMessage">Message</label>
+          <textarea class="form__input form__textarea" id="fieldMessage" name="message" required rows="5" placeholder="Tell me about your project or the shoot you have in mind..." aria-describedby="messageProblem"></textarea>
+          <p class="form__problem" id="messageProblem" hidden></p>
+        </div>
         <p class="form__error" id="formError" role="alert" hidden></p>
         <button class="btn" type="submit" id="formSubmit">Send</button>
       </form>

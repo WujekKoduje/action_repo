@@ -3,22 +3,36 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- page -->
+  <!-- For the address from before, gallery.html?section=…; every gallery has a
+       page of its own, where this block is replaced (scripts/gallery-pages.mjs). -->
   <title>Gallery — Łukasz Matysiak Photography</title>
   <meta name="description" content="Full photo galleries — automotive, portraits, cars &amp; people, products and pets — by Łukasz Matysiak (Wujek Baca), Kraków." />
   <meta name="robots" content="noindex" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gallery — Łukasz Matysiak Photography" />
+  <meta property="og:description" content="Automotive and portrait photography from Kraków, Poland." />
+  <meta property="og:image" content="https://lukaszmatysiak.art/share/home.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Leica camera and lens resting in its case" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /page -->
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Łukasz Matysiak" />
 </head>
 <body>
 
   <nav class="nav" id="nav" aria-label="Main">
     <a class="nav__name" href="index.html">Łukasz Matysiak</a>
     <div class="nav__links" id="navLinks">
-      <a class="nav__link" href="gallery.html?section=automotive" data-target="automotive">Automotive</a>
-      <a class="nav__link" href="gallery.html?section=portraits" data-target="portraits">Portraits</a>
-      <a class="nav__link" href="gallery.html?section=automotive-portraits" data-target="automotive-portraits">Cars &amp; People</a>
-      <a class="nav__link" href="gallery.html?section=products" data-target="products">Products</a>
-      <a class="nav__link" href="gallery.html?section=pets" data-target="pets">Pets</a>
+      <a class="nav__link" href="automotive.html" data-target="automotive">Automotive</a>
+      <a class="nav__link" href="portraits.html" data-target="portraits">Portraits</a>
+      <a class="nav__link" href="automotive-portraits.html" data-target="automotive-portraits">Cars &amp; People</a>
+      <a class="nav__link" href="products.html" data-target="products">Products</a>
+      <a class="nav__link" href="pets.html" data-target="pets">Pets</a>
     </div>
     <div class="nav__actions">
       <a class="nav__link nav__link--contact" href="index.html#contact">Contact</a>
@@ -35,11 +49,11 @@
       <button class="nav__menu" type="button" data-menu-close>Close</button>
     </div>
     <nav class="menu__links" aria-label="Sections">
-      <a href="gallery.html?section=automotive" data-menu-link>Automotive<span class="band" data-band="automotive" aria-hidden="true"></span></a>
-      <a href="gallery.html?section=portraits" data-menu-link>Portraits<span class="band" data-band="portraits" aria-hidden="true"></span></a>
-      <a href="gallery.html?section=automotive-portraits" data-menu-link>Cars &amp; People<span class="band" data-band="automotive-portraits" aria-hidden="true"></span></a>
-      <a href="gallery.html?section=products" data-menu-link>Products<span class="band" data-band="products" aria-hidden="true"></span></a>
-      <a href="gallery.html?section=pets" data-menu-link>Pets<span class="band" data-band="pets" aria-hidden="true"></span></a>
+      <a href="automotive.html" data-menu-link>Automotive<span class="band" data-band="automotive" aria-hidden="true"></span></a>
+      <a href="portraits.html" data-menu-link>Portraits<span class="band" data-band="portraits" aria-hidden="true"></span></a>
+      <a href="automotive-portraits.html" data-menu-link>Cars &amp; People<span class="band" data-band="automotive-portraits" aria-hidden="true"></span></a>
+      <a href="products.html" data-menu-link>Products<span class="band" data-band="products" aria-hidden="true"></span></a>
+      <a href="pets.html" data-menu-link>Pets<span class="band" data-band="pets" aria-hidden="true"></span></a>
       <a href="index.html#contact" data-menu-link>Contact</a>
     </nav>
     <a class="menu__ig" href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer">
@@ -90,7 +104,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
         <span>Back to portfolio</span>
       </a>
-      <a class="next" id="galleryNext" href="gallery.html?section=portraits">
+      <a class="next" id="galleryNext" href="portraits.html">
         <span>Next gallery</span>
         <span class="next__title" id="galleryNextTitle">Portraits</span>
       </a>

@@ -21,14 +21,32 @@ const navLinks = $$('#navLinks .nav__link');
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phone = window.matchMedia('(max-width: 760px), (min-width: 561px) and (max-height: 520px)').matches;
-const view = { order: 'set', size: phone ? 'l' : 'm' };
+
+// The size a visitor chose is kept for next time. Storage can be switched off.
+const SIZE_KEY = 'gallery-size';
+function savedSize() {
+  try {
+    const size = localStorage.getItem(SIZE_KEY);
+    return ['s', 'm', 'l'].includes(size) ? size : null;
+  } catch {
+    return null;
+  }
+}
+function saveSize(size) {
+  try { localStorage.setItem(SIZE_KEY, size); } catch { /* not kept, then */ }
+}
+
+const view = { order: 'set', size: savedSize() || (phone ? 'l' : 'm') };
 let current = SECTION_ORDER[0];
 let strips = [];
 
-function sectionFromUrl() {
-  const key = new URLSearchParams(location.search).get('section');
-  return SECTIONS[key] ? key : SECTION_ORDER[0];
+// The gallery an address leads to: portraits.html (GitHub Pages also answers to
+// /portraits), or gallery.html?section=portraits as it was before.
+function sectionOf({ pathname, search }) {
+  const page = pathname.split('/').pop().replace(/\.html$/, '');
+  return [page, new URLSearchParams(search).get('section')].find((key) => SECTION_ORDER.includes(key));
 }
+const sectionFromUrl = () => sectionOf(location) || SECTION_ORDER[0];
 
 function buildItem(item) {
   const slug = slugOf(item.src);
@@ -101,6 +119,9 @@ function render(key) {
   current = key;
   const section = SECTIONS[key];
   document.title = `${section.title} — Łukasz Matysiak Photography`;
+  // Some phones share this address rather than the one in the address bar.
+  const canonical = $('link[rel="canonical"]', document.head);
+  if (canonical) canonical.href = new URL(`${key}.html`, canonical.href).href;
   titleEl.textContent = section.title;
   countEl.textContent = `${section.items.length} photos`;
 
@@ -114,7 +135,7 @@ function render(key) {
 
   const following = SECTION_ORDER[(SECTION_ORDER.indexOf(key) + 1) % SECTION_ORDER.length];
   if (next) {
-    next.href = `gallery.html?section=${following}`;
+    next.href = `${following}.html`;
     next.style.setProperty('--mark', paintOf(SECTION_PAINT[following])[0]);
     nextTitle.textContent = SECTIONS[following].title;
   }
@@ -129,25 +150,32 @@ function render(key) {
   });
 }
 
-function go(key, { push = true } = {}) {
-  if (push) history.replaceState(null, '', `gallery.html?section=${key}`);
+function go(key) {
+  if (key !== current) {
+    history.pushState(null, '', `${key}.html`);
+    render(key);
+  }
   window.scrollTo({ top: 0, behavior: 'instant' });
-  render(key);
 }
 
-// Intercept in-page section links (nav, menu, next gallery) for instant
+// Intercept links to the other galleries (nav, menu, next gallery) for instant
 // switching; they keep working as plain links if this script fails to load.
-$$('a[href*="gallery.html?section="]').forEach((a) => {
+$$('a[href]').filter((a) => sectionOf(a)).forEach((a) => {
   a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; // new tab / window
-    const key = new URL(a.href).searchParams.get('section');
-    if (!SECTIONS[key]) return;
     e.preventDefault();
-    go(key);
+    go(sectionOf(a));
   });
 });
 
-window.addEventListener('popstate', () => go(sectionFromUrl(), { push: false }));
+// Back / Forward between galleries. The browser returns to the old place on the
+// page by itself. (The photo viewer adds steps too; those stay in one gallery.)
+// Chrome doesn't, though, while the page has smooth scrolling switched on.
+document.documentElement.style.scrollBehavior = 'auto';
+window.addEventListener('popstate', () => {
+  const key = sectionFromUrl();
+  if (key !== current) render(key);
+});
 
 if (tools) {
   tools.hidden = false;
@@ -157,6 +185,7 @@ if (tools) {
   });
   tools.addEventListener('change', (e) => {
     view[e.target.name] = e.target.value;
+    if (e.target.name === 'size') saveSize(view.size);
     arrange();
   });
 }
@@ -176,4 +205,6 @@ band.addEventListener('click', (e) => {
   $(`.g-item[data-slug="${slug}"] img`, grid)?.click();
 });
 
-render(sectionFromUrl());
+const first = sectionFromUrl();
+history.replaceState(history.state, '', `${first}.html`);
+render(first);

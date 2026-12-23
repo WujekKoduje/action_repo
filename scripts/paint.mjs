@@ -8,6 +8,8 @@
  *   - `public/thumbs/`      small previews for the colour band and small grid
  *   - `public/small/`       phone-sized copies (sizes in src/photo-sizes.js)
  *   - `public/marks/`       single-ink versions of the client logos
+ *   - `public/share/`       landscape crops for link previews (WhatsApp, Messenger)
+ *   - `public/apple-touch-icon.png`  the icon on an iPhone's home screen
  *
  * It reads the committed images in `public/images/`, so it needs no originals.
  * Re-run after `npm run optimize:images`:
@@ -19,12 +21,14 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { SMALL_BOX } from '../src/photo-sizes.js';
+import { SHARE_BOX, SHARE_PHOTOS } from './site.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const IMAGES = join(ROOT, 'public', 'images');
 const THUMBS = join(ROOT, 'public', 'thumbs');
 const SMALL = join(ROOT, 'public', 'small');
 const MARKS = join(ROOT, 'public', 'marks');
+const SHARE = join(ROOT, 'public', 'share');
 const INK = '#131213'; // measured from the hero photo (the Leica)
 
 const { SECTIONS, SECTION_ORDER } = await import(
@@ -144,6 +148,7 @@ async function measure(file) {
 await mkdir(THUMBS, { recursive: true });
 await mkdir(SMALL, { recursive: true });
 await mkdir(MARKS, { recursive: true });
+await mkdir(SHARE, { recursive: true });
 
 const slugs = SECTION_ORDER.flatMap((key) =>
   SECTIONS[key].items.map((item) => item.src.replace(/^.*\/|\.webp$/g, ''))
@@ -182,6 +187,33 @@ await sharp(join(IMAGES, 'hero.webp'))
   .resize({ width: 1200 })
   .webp({ quality: 80 })
   .toFile(join(SMALL, 'hero.webp'));
+
+// Link previews are landscape; apps crop anything else as they like. JPEG,
+// because not every app opens WebP.
+await Promise.all(
+  Object.entries(SHARE_PHOTOS).map(async ([name, { file, y }]) => {
+    const source = sharp(join(IMAGES, file));
+    const { width, height } = await source.metadata();
+    const w = Math.min(width, Math.round((height * SHARE_BOX.width) / SHARE_BOX.height));
+    const h = Math.round((w * SHARE_BOX.height) / SHARE_BOX.width);
+    await source
+      .extract({
+        left: Math.round((width - w) / 2),
+        top: Math.round(Math.min(height - h, Math.max(0, y * height - h / 2))),
+        width: w,
+        height: h,
+      })
+      .resize(SHARE_BOX)
+      .jpeg({ quality: 82, mozjpeg: true })
+      .toFile(join(SHARE, `${name}.jpg`));
+  })
+);
+
+await sharp(join(ROOT, 'public', 'favicon.svg'), { density: 72 * (180 / 32) * 2 })
+  .resize(180, 180)
+  .flatten({ background: '#fff' })
+  .png({ compressionLevel: 9 })
+  .toFile(join(ROOT, 'public', 'apple-touch-icon.png'));
 
 // The band reads like a paint fan: greys from black to white, then once round
 // the colour wheel starting at the reds.

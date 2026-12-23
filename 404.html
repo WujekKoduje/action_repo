@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- GitHub Pages shows this page at the address that was asked for, which can
+       be in any folder, so every link here starts from the top of the site. -->
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Page not found — Łukasz Matysiak Photography</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+</head>
+<body>
+
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="nav__name" href="index.html">Łukasz Matysiak</a>
+    <div class="nav__links" id="navLinks">
+      <a class="nav__link" href="automotive.html" data-target="automotive">Automotive</a>
+      <a class="nav__link" href="portraits.html" data-target="portraits">Portraits</a>
+      <a class="nav__link" href="automotive-portraits.html" data-target="automotive-portraits">Cars &amp; People</a>
+      <a class="nav__link" href="products.html" data-target="products">Products</a>
+      <a class="nav__link" href="pets.html" data-target="pets">Pets</a>
+    </div>
+    <div class="nav__actions">
+      <a class="nav__link nav__link--contact" href="index.html#contact">Contact</a>
+      <a class="nav__ig" href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @wujekbaca">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+      </a>
+      <button class="nav__menu" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </nav>
+
+  <div class="menu" id="menu" data-open="false" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="menu__head">
+      <span class="nav__name">Łukasz Matysiak</span>
+      <button class="nav__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <nav class="menu__links" aria-label="Sections">
+      <a href="automotive.html" data-menu-link>Automotive<span class="band" data-band="automotive" aria-hidden="true"></span></a>
+      <a href="portraits.html" data-menu-link>Portraits<span class="band" data-band="portraits" aria-hidden="true"></span></a>
+      <a href="automotive-portraits.html" data-menu-link>Cars &amp; People<span class="band" data-band="automotive-portraits" aria-hidden="true"></span></a>
+      <a href="products.html" data-menu-link>Products<span class="band" data-band="products" aria-hidden="true"></span></a>
+      <a href="pets.html" data-menu-link>Pets<span class="band" data-band="pets" aria-hidden="true"></span></a>
+      <a href="index.html#contact" data-menu-link>Contact</a>
+    </nav>
+    <a class="menu__ig" href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+      Instagram
+    </a>
+  </div>
+
+  <main class="contact-page">
+    <div class="contact-page__wall" style="--paint: #dde82d; --ink: #131213">
+      <a class="back" href="index.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+        <span>Back to portfolio</span>
+      </a>
+      <h1 class="contact-page__title">Page not found</h1>
+      <p class="contact-page__lead">There's nothing at this address. The photos are all still here.</p>
+    </div>
+
+    <nav class="menu__links missing" aria-label="Galleries">
+      <a href="automotive.html">Automotive<span class="band" data-band="automotive" aria-hidden="true"></span></a>
+      <a href="portraits.html">Portraits<span class="band" data-band="portraits" aria-hidden="true"></span></a>
+      <a href="automotive-portraits.html">Cars &amp; People<span class="band" data-band="automotive-portraits" aria-hidden="true"></span></a>
+      <a href="products.html">Products<span class="band" data-band="products" aria-hidden="true"></span></a>
+      <a href="pets.html">Pets<span class="band" data-band="pets" aria-hidden="true"></span></a>
+    </nav>
+  </main>
+
+  <script type="module" src="/src/missing.js"></script>
+</body>
+</html>

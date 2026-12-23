@@ -8,7 +8,9 @@
    space a photo can't fill still belongs to it.
 
    A small preview is there at once and the sharp file replaces it. The photos
-   next to it are only fetched after that, so they never slow this one down. */
+   next to it are only fetched after that, so they never slow this one down.
+
+   An open photo is a step in the browser's history: Back closes it. */
 import { isSlow } from './connection.js';
 import { paintOf, photo, slugOf } from './paint.js';
 import { fileFor, thumbOf } from './photo-sizes.js';
@@ -49,6 +51,14 @@ const toShot = (img) => ({
   ratio: (Number(img.getAttribute('width')) || 3) / (Number(img.getAttribute('height')) || 2),
 });
 
+// Brings a photo on the page into view, unless all of it already is.
+function reveal(img) {
+  const { top, bottom, left, right } = img.getBoundingClientRect();
+  const nav = document.getElementById('nav')?.offsetHeight || 0;
+  if (top >= nav && bottom <= window.innerHeight && left >= 0 && right <= window.innerWidth) return;
+  img.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+}
+
 export function initLightbox({ root = document, getGroup }) {
   const box = document.getElementById('lightbox');
   const boxImg = document.getElementById('lbImg');
@@ -60,7 +70,9 @@ export function initLightbox({ root = document, getGroup }) {
 
   let shots = [];
   let index = -1;
+  let openedAt = -1;
   let lastFocus = null;
+  let onClose = null;
 
   // A tall photo on a wide screen leaves room beside it: let it use the full
   // height and move caption + controls into that room. On a phone held sideways
@@ -171,12 +183,48 @@ export function initLightbox({ root = document, getGroup }) {
     if (countEl) countEl.textContent = shots.length > 1 ? `${index + 1} / ${shots.length}` : '';
   };
 
-  // Open the viewer on a ready list of { full, alt, caption, ratio }.
-  const openShots = (list, at) => {
+  /* ---- history ---- */
+  const inHistory = () => !!(history.state && history.state.viewer);
+  let leaving = false; // our own history.back() is on its way
+
+  const enter = () => {
+    // The step being left must not get its old scroll position back: hide()
+    // decides where the page ends up.
+    history.scrollRestoration = 'manual';
+    history.pushState({ ...history.state, viewer: true }, '');
+    history.scrollRestoration = 'auto';
+  };
+  const leave = () => {
+    if (!inHistory() || leaving) return;
+    leaving = true;
+    history.back();
+  };
+
+  window.addEventListener('popstate', () => {
+    const ours = leaving;
+    leaving = false;
+    if (inHistory()) {
+      if (box.hidden) leave(); // Forward, to a photo that has been closed
+      return;
+    }
+    if (!box.hidden) {
+      if (ours) enter(); // another photo was opened in the meantime
+      else hide();
+    }
+    // After the browser is done with this step.
+    setTimeout(() => { if (!inHistory()) history.scrollRestoration = 'auto'; }, 300);
+  });
+  leave(); // the page was reloaded with a photo open
+
+  // Open the viewer on a ready list of { full, alt, caption, ratio }, with
+  // `closed(i)` called with the last one looked at.
+  const openShots = (list, at, closed = null) => {
     if (!list[at]) return;
     shots = list;
-    index = at;
+    index = openedAt = at;
+    onClose = closed;
     lastFocus = document.activeElement;
+    if (!leaving) enter();
     render();
     box.hidden = false;
     document.body.dataset.prevOverflow = document.body.style.overflow;
@@ -189,7 +237,10 @@ export function initLightbox({ root = document, getGroup }) {
     openShots(group.map(toShot), group.indexOf(img));
   };
 
-  const close = () => {
+  // A function declaration: the history code above needs it.
+  function hide() {
+    const shot = shots[index];
+    const moved = index !== openedAt;
     box.hidden = true;
     turn++;
     dropFiles();
@@ -197,8 +248,17 @@ export function initLightbox({ root = document, getGroup }) {
     if (themeMeta) themeMeta.content = pageTheme;
     document.body.style.overflow = document.body.dataset.prevOverflow || '';
     delete document.body.dataset.prevOverflow;
-    if (lastFocus instanceof HTMLElement) lastFocus.focus({ preventScroll: true });
+    // Back to where the visitor is by now, not to where they started.
+    const here = moved && shot.img && shot.img.isConnected ? shot.img : lastFocus;
+    if (here !== lastFocus) reveal(here);
+    if (here instanceof HTMLElement) here.focus({ preventScroll: true });
+    if (onClose) onClose(index);
     index = -1;
+  }
+
+  const close = () => {
+    hide();
+    leave();
   };
 
   const step = (dir) => {
