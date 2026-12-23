@@ -15,6 +15,8 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { smallWidth } from '../src/photo-sizes.js';
+import { speedOf } from '../src/connection.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 4183;
@@ -197,11 +199,46 @@ async function run() {
     unpainted.length === 0 && BAND.length === slugs.length
       ? ok(`all ${slugs.length} photos have a colour and a strip in the band`)
       : fail(`run "npm run paint": no colour or strip for ${unpainted.join(', ') || 'removed photos'}`);
-    for (const slug of slugs) {
-      const s = await head(`${BASE}/thumbs/${slug}.webp`);
-      if (s !== 200 && s !== 304) fail(`/thumbs/${slug}.webp → ${s}`);
-    }
-    ok(`${slugs.length} thumbnails requested`);
+    // vite preview answers unknown paths with the home page, so look at the type.
+    const derived = ['small/hero.webp', ...slugs.flatMap((s) => [`thumbs/${s}.webp`, `small/${s}.webp`])];
+    const lost = (
+      await Promise.all(
+        derived.map(async (f) => {
+          const r = await fetch(`${BASE}/${f}`);
+          await r.arrayBuffer();
+          return r.ok && /image\/webp/.test(r.headers.get('content-type')) ? null : f;
+        })
+      )
+    ).filter(Boolean);
+    lost.length === 0
+      ? ok(`${derived.length} previews and phone-sized photos all resolve`)
+      : fail(`run "npm run paint": missing ${lost.join(', ')}`);
+
+    // ---- phones get the small files: every photo on the home page offers one ----
+    const items = new Map(SECTION_ORDER.flatMap((k) => SECTIONS[k].items).map((it) => [it.src, it]));
+    const photos = [...index.matchAll(/<img [^>]*?src="(\.\/images\/[\w-]+\.webp)"[^>]*?data-full[^>]*>/g)];
+    const wrong = photos.filter(([tag, src]) => {
+      const it = items.get(src);
+      const small = src.replace('images/', 'small/');
+      return !it || !/ sizes="[^"]+"/.test(tag) ||
+        !tag.includes(`srcset="${small} ${smallWidth(it.w, it.h)}w, ${src} ${it.w}w"`);
+    });
+    photos.length >= 24 && wrong.length === 0
+      ? ok(`${photos.length} home page photos offer a phone-sized file`)
+      : fail(`home page srcset is missing or wrong: ${wrong.map((m) => m[1]).join(', ') || 'no photos found'}`);
+
+    // ---- slow-connection measurement ----
+    const file = (from, to, kb) => ({ from, to, bytes: kb * 1024 });
+    const cases = [
+      ['too little data says nothing', speedOf([file(0, 900, 40)]) === null],
+      ['100 KB in 2 s is slow', speedOf([file(0, 2000, 100)]) < 125],
+      ['100 KB in 0.2 s is fast', speedOf([file(0, 200, 100)]) > 125],
+      ['files side by side share the line', Math.round(speedOf([file(0, 1000, 100), file(0, 1000, 100)])) === 205],
+      ['the pause between two files is not counted', Math.round(speedOf([file(0, 500, 100), file(60000, 60500, 100)])) === 205],
+    ].filter(([, pass]) => !pass);
+    cases.length === 0
+      ? ok('connection speed is worked out correctly')
+      : fail(`connection speed: ${cases.map(([name]) => name).join('; ')}`);
 
     let shotCount = 0;
     for (const shot of CAMERA_SHOTS) {

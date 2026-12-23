@@ -14,9 +14,9 @@ import {
   paintPhotos,
   photo,
   slugOf,
-  thumbOf,
   wave,
 } from './paint.js';
+import { fileFor, srcsetOf, thumbOf } from './photo-sizes.js';
 
 /* ============================================================
    Home page behaviour
@@ -128,8 +128,9 @@ function initHero(viewer) {
       next.src = src;
     };
     place(thumbOf(p.slug));
-    // Stopped here? Swap the preview for the sharp one.
-    sharpTimer = setTimeout(() => place(p.src), 260);
+    // Stopped here? Swap the preview for a sharp one.
+    const width = Math.min(frame.clientWidth, (frame.clientHeight * p.w) / p.h);
+    sharpTimer = setTimeout(() => place(fileFor(p, width)), 260);
   };
 
   const rest = () => {
@@ -204,6 +205,7 @@ function initAutomotive() {
   const hero = pool[heroIdx];
   const rest = pool.filter((_, i) => i !== heroIdx).slice(0, 4);
 
+  heroImg.srcset = srcsetOf(photo(slugOf(hero.src)));
   heroImg.src = hero.src;
   heroImg.dataset.full = hero.full;
   heroImg.alt = hero.alt;
@@ -216,6 +218,7 @@ function initAutomotive() {
     const item = rest[i];
     if (!item) return;
     const img = $('img', fig);
+    img.srcset = srcsetOf(photo(slugOf(item.src)));
     img.src = item.src;
     img.dataset.full = item.full;
     img.alt = item.alt;
