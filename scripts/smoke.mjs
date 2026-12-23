@@ -150,11 +150,12 @@ async function run() {
       ? ok('camera.html has the canvas + hotspot elements the script needs')
       : fail('camera.html is missing an element camera.js expects');
 
-    // ---- nav: every page links to the Camera Experience ----
+    // ---- Camera Experience: reached from the home page's footer ----
+    const shown = index.replace(/<!--[\s\S]*?-->/g, ''); // without what is commented out
+    /<footer[\s\S]*href="camera\.html"[\s\S]*<\/footer>/.test(shown)
+      ? ok('index.html footer links to the Camera Experience')
+      : fail('index.html footer is missing the Camera Experience link');
     for (const [name, html] of [['index.html', index], ['gallery.html', await (await fetch(`${BASE}/gallery.html`)).text()], ['contact.html', contact]]) {
-      />Camera<\/a>/.test(html) && />Camera Experience<\/a>/.test(html)
-        ? ok(`${name} nav links to the Camera Experience (bar + menu)`)
-        : fail(`${name} nav is missing the Camera Experience link`);
       /fonts\.googleapis\.com|fonts\.gstatic\.com/.test(html)
         ? fail(`${name} still loads fonts from Google (fonts are self-hosted)`)
         : ok(`${name} loads no third-party fonts`);
@@ -232,10 +233,13 @@ async function run() {
     SECTIONS.automotive.items.slice(0, 14).filter((_, i) => i !== 4).every((i) => i.chip)
       ? ok('every automotive hero-pool item has an EXIF chip')
       : fail('some automotive hero-pool items missing chip');
-    // The home page's Camera Experience teaser: a still + the model credit (CC BY needs it wherever the model is shown).
-    /images\/camera-still\.webp/.test(index) && /class="camera-credit"[^>]*>[^<]*RAW \(sketchfab\.com\/ocbsketch\)/.test(index)
-      ? ok('home page camera teaser has its still + the CC BY credit')
-      : fail('home page camera teaser is missing its still or the CC BY credit');
+    // The home page's Camera Experience section is switched off for now. If it
+    // shows the model again, the credit has to be there with it (CC BY).
+    !/images\/camera-still\.webp/.test(shown)
+      ? ok('home page does not show the 3D model, so it needs no credit')
+      : /class="camera-credit"[^>]*>[^<]*RAW \(sketchfab\.com\/ocbsketch\)/.test(shown)
+        ? ok('home page camera section carries the CC BY credit')
+        : fail('home page shows the 3D model without the CC BY credit');
     const stillS = await head(BASE + '/images/camera-still.webp');
     stillS === 200 || stillS === 304 ? ok(`/images/camera-still.webp → ${stillS}`) : fail(`/images/camera-still.webp → ${stillS}`);
     for (const [name, html] of [['index.html', index], ['gallery.html', gallery]]) {

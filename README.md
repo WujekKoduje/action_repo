@@ -3,16 +3,16 @@
 Photography portfolio for **Łukasz Matysiak** (`@wujekbaca`), automotive &
 portrait photographer based in Kraków, Poland.
 
-Built from the Claude Design handoff (`Wujek Baca Photography.dc.html`,
-`Gallery.dc.html`, `Contact.dc.html`, `Camera Experience.dc.html`) as a static
-site with [Vite](https://vitejs.dev/). No
-framework — plain HTML, CSS and small vanilla-JS modules.
+A static site built with [Vite](https://vitejs.dev/). No framework — plain HTML,
+CSS and small vanilla-JS modules. The first versions followed Claude Design
+handoffs; the current design (white walls, colours measured from the photos)
+replaced their look and kept their content and functions.
 
 ## Pages
 
 | Page                          | What it is                                                                                                   |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `index.html`                  | Portfolio — hero with the **colour band** (one strip per photo; slide along it to look through all of them), "every frame matters", numbers, brand marquee, then five preview sections (**Automotive** with a randomized hero shot, **Portraits**, **Cars & People**, **Products**, **Pets**), each ending in a link to its full gallery, then **Camera Experience**, contact and a footer. |
+| `index.html`                  | Portfolio — hero with the **colour band** (one strip per photo; slide along it to look through all of them), "every frame matters", numbers, brand marquee, then five preview sections (**Automotive** with a randomized hero shot, **Portraits**, **Cars & People**, **Products**, **Pets**), each ending in a link to its full gallery, then contact and a footer. The **Camera Experience** section is commented out for now; the footer links to its page. |
 | `gallery.html?section=<key>`  | Full gallery for one section (`automotive`, `portraits`, `automotive-portraits`, `products`, `pets`). Uncropped rows, order (original / by colour) and size (S / M / L) switches, EXIF captions on automotive, client-side section switching from the nav. |
 | `contact.html`                | Contact form (name / email / phone / message) that delivers by email through [Web3Forms](https://web3forms.com). Works without JS too (plain POST, redirected back to `contact.html?sent=1`). The nav's Contact link tracks the visitor's scroll position (`?from=<section>`) so *Back to portfolio* returns them where they were. |
 | `camera.html`                 | **Camera Experience** — a scroll/swipe-driven 3D Canon EOS 5D Mark IV on a hand-written WebGL 1.0 renderer. Turn it with scroll or a sideways drag; once its back faces you, START/STOP → PLAY → SET drive the rear monitor through a menu and 13 frames. Standalone styles (`src/camera.css`) — doesn't load the shared sheet. |
@@ -70,8 +70,8 @@ and fetches its checksummed engine binary the first time. Switch its checks off
 with `/impeccable hooks off`, or drop `impeccable@impeccable` from
 `enabledPlugins` to remove it.
 
-The look of the site comes from the Claude Design handoffs, so treat these as
-reviewers and helpers for targeted changes, not as a reason to restyle it.
+Treat these as reviewers and helpers for targeted changes, not as a reason to
+restyle the site.
 
 ## Build & test
 
@@ -109,8 +109,9 @@ Edit photo metadata / ordering in `scripts/photo-manifest.mjs`, never in the
 generated `src/gallery-data.js`.
 
 `public/images/camera-still.webp` is a transparent render of the 3D camera
-(taken from `camera.html` at 2× and cropped) used by the Camera Experience card
-on the home page; it carries the same CC BY credit as the page itself.
+(taken from `camera.html` at 2× and cropped) for the Camera Experience section
+of the home page (commented out for now); wherever it is shown, it needs the same
+CC BY credit as the page itself.
 
 ## Deployment
 
@@ -125,11 +126,11 @@ to `main`; pushes to `main` also publish `dist/` to GitHub Pages.
 
 The 3D camera on `camera.html` is **"Canon EOS 5D Mark IV" by RAW
 (sketchfab.com/ocbsketch), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**.
-The credit lives in `camera.html` (`.attr`, bottom-left) and, because the home
-page shows a render of the model, under the Camera Experience card in
-`index.html` (`.camera-credit`). It **must stay on both pages and stay legible**
-(small is fine, ≥4.5:1 contrast, never hover-only) — `npm test` fails if either
-goes missing. All photographs are Łukasz Matysiak's own work.
+The credit lives in `camera.html` (`.attr`, bottom-left) and **must stay there and
+stay legible** (small is fine, ≥4.5:1 contrast, never hover-only). The home page's
+Camera Experience section shows a render of the model, so its credit
+(`.camera-credit`) comes back with it when the section does. `npm test` fails if
+the model is shown without it. All photographs are Łukasz Matysiak's own work.
 
 ## Known iPhone Safari quirk: first tap
 
