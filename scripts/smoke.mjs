@@ -140,7 +140,7 @@ async function run() {
       const s = await head(BASE + f);
       s === 200 || s === 304 ? ok(`${f} → ${s}`) : fail(`${f} → ${s}`);
     }
-    fontFiles.size >= 10 ? ok(`${fontFiles.size} font files shipped`) : fail(`only ${fontFiles.size} font files found in the built CSS`);
+    fontFiles.size >= 6 ? ok(`${fontFiles.size} font files shipped`) : fail(`only ${fontFiles.size} font files found in the built CSS`);
 
     // The 3D model is CC BY 4.0 — the credit must stay in the page.
     /RAW \(sketchfab\.com\/ocbsketch\)/.test(camera) && camera.includes('creativecommons.org/licenses/by/4.0')
@@ -152,8 +152,8 @@ async function run() {
 
     // ---- nav: every page links to the Camera Experience ----
     for (const [name, html] of [['index.html', index], ['gallery.html', await (await fetch(`${BASE}/gallery.html`)).text()], ['contact.html', contact]]) {
-      />CAMERA<\/a>/.test(html) && />CAMERA EXPERIENCE<\/a>/.test(html)
-        ? ok(`${name} nav links to the Camera Experience (bar + drawer)`)
+      />Camera<\/a>/.test(html) && />Camera Experience<\/a>/.test(html)
+        ? ok(`${name} nav links to the Camera Experience (bar + menu)`)
         : fail(`${name} nav is missing the Camera Experience link`);
       /fonts\.googleapis\.com|fonts\.gstatic\.com/.test(html)
         ? fail(`${name} still loads fonts from Google (fonts are self-hosted)`)
@@ -184,6 +184,23 @@ async function run() {
       }
     }
     ok(`${imgCount} gallery images all resolve`);
+
+    // ---- colours + thumbnails behind the bands (scripts/paint.mjs) ----
+    const { PAINT, BAND } = await import(
+      pathToFileURL(resolve(ROOT, 'src/paint-data.js')).href + `?t=${Date.now()}`
+    );
+    const slugs = SECTION_ORDER.flatMap((k) =>
+      SECTIONS[k].items.map((it) => it.src.match(/([^/]+)\.webp$/)[1])
+    );
+    const unpainted = slugs.filter((s) => !PAINT[s] || !BAND.includes(s));
+    unpainted.length === 0 && BAND.length === slugs.length
+      ? ok(`all ${slugs.length} photos have a colour and a strip in the band`)
+      : fail(`run "npm run paint": no colour or strip for ${unpainted.join(', ') || 'removed photos'}`);
+    for (const slug of slugs) {
+      const s = await head(`${BASE}/thumbs/${slug}.webp`);
+      if (s !== 200 && s !== 304) fail(`/thumbs/${slug}.webp → ${s}`);
+    }
+    ok(`${slugs.length} thumbnails requested`);
 
     let shotCount = 0;
     for (const shot of CAMERA_SHOTS) {

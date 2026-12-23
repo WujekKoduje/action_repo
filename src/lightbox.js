@@ -1,10 +1,15 @@
-/* Fullscreen image lightbox with prev / next / esc / swipe, shared by both pages.
+/* Fullscreen photo viewer with prev / next / esc / swipe, shared by the pages.
 
    `getGroup(clickedImg)` returns the ordered list of <img> the arrows should
    cycle through for that click (e.g. just the current section, or the grid).
-   Shows a "3 / 35" counter and the photo's caption (its <figcaption>, else alt). */
+   Shows a "3 / 35" counter and the photo's caption (its <figcaption>, else alt).
+
+   The viewer's walls are painted in the colour measured from the photo, so the
+   space a photo can't fill still belongs to it. */
+import { paintOf, slugOf } from './paint.js';
 
 const SWIPE_MIN = 50; // px of horizontal travel that counts as a swipe
+const SIDE_SPACE = 230; // px beside the photo needed to move the bar next to it
 const FOCUSABLE = 'button:not([hidden]):not([disabled])';
 
 // Photos open the viewer on click; this makes them reachable and operable from
@@ -16,50 +21,72 @@ export function makeOpenable(img) {
   img.setAttribute('aria-haspopup', 'dialog');
 }
 
+// The shot's own caption if it has one (portrait titles, camera + lens for
+// automotive), otherwise its alt text. <br> in a caption becomes " · ".
+function captionFor(img) {
+  const fc = img.closest('figure')?.querySelector('figcaption');
+  if (fc) {
+    const clone = fc.cloneNode(true);
+    clone.querySelectorAll('br').forEach((br) => br.replaceWith(' · '));
+    const text = clone.textContent.replace(/\s+/g, ' ').trim();
+    if (text) return text;
+  }
+  return img.alt || '';
+}
+
+const toShot = (img) => ({
+  full: img.dataset.full || img.currentSrc || img.src,
+  alt: img.alt || '',
+  caption: captionFor(img),
+  ratio: (Number(img.getAttribute('width')) || 3) / (Number(img.getAttribute('height')) || 2),
+});
+
 export function initLightbox({ root = document, getGroup }) {
   const box = document.getElementById('lightbox');
   const boxImg = document.getElementById('lbImg');
-  if (!box || !boxImg) return;
+  if (!box || !boxImg) return { openShots() {} };
   const capEl = document.getElementById('lbCap');
   const countEl = document.getElementById('lbCount');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const pageTheme = themeMeta?.content;
 
-  let group = [];
+  let shots = [];
   let index = -1;
   let lastFocus = null;
 
-  const hiRes = (img) => img.dataset.full || img.currentSrc || img.src;
-
-  // The shot's own caption if it has one (portrait titles, camera + lens for
-  // automotive), otherwise its alt text. <br> in a caption becomes " · ".
-  const captionFor = (img) => {
-    const fc = img.closest('figure')?.querySelector('figcaption');
-    if (fc) {
-      const clone = fc.cloneNode(true);
-      clone.querySelectorAll('br').forEach((br) => br.replaceWith(' · '));
-      const text = clone.textContent.replace(/\s+/g, ' ').trim();
-      if (text) return text;
-    }
-    return img.alt || '';
+  // A tall photo on a wide screen leaves room beside it: let it use the full
+  // height and move caption + controls into that room.
+  const layout = () => {
+    const shot = shots[index];
+    if (!shot) return;
+    const free = (window.innerWidth - window.innerHeight * shot.ratio) / 2;
+    box.dataset.layout = free >= SIDE_SPACE ? 'side' : 'bar';
   };
 
   const render = () => {
-    const img = group[index];
-    if (!img) return;
-    boxImg.src = hiRes(img);
-    boxImg.alt = img.alt || '';
-    if (capEl) capEl.textContent = captionFor(img);
-    if (countEl) countEl.textContent = group.length > 1 ? `${index + 1} / ${group.length}` : '';
+    const shot = shots[index];
+    if (!shot) return;
+    const [paint, ink] = paintOf(slugOf(shot.full));
+    box.style.setProperty('--paint', paint);
+    box.style.setProperty('--ink', ink);
+    if (themeMeta) themeMeta.content = paint;
+    layout();
+    boxImg.src = shot.full;
+    boxImg.alt = shot.alt;
+    if (capEl) capEl.textContent = shot.caption;
+    if (countEl) countEl.textContent = shots.length > 1 ? `${index + 1} / ${shots.length}` : '';
     // Warm the neighbours so the arrows / swipes feel instant.
     [index + 1, index - 1].forEach((i) => {
-      const n = group[(i + group.length) % group.length];
-      if (n && n !== img) new Image().src = hiRes(n);
+      const n = shots[(i + shots.length) % shots.length];
+      if (n && n !== shot) new Image().src = n.full;
     });
   };
 
-  const open = (img) => {
-    group = getGroup(img).filter(Boolean);
-    index = group.indexOf(img);
-    if (index < 0) return;
+  // Open the viewer on a ready list of { full, alt, caption, ratio }.
+  const openShots = (list, at) => {
+    if (!list[at]) return;
+    shots = list;
+    index = at;
     lastFocus = document.activeElement;
     render();
     box.hidden = false;
@@ -68,17 +95,24 @@ export function initLightbox({ root = document, getGroup }) {
     document.getElementById('lbClose')?.focus();
   };
 
+  const open = (img) => {
+    const group = getGroup(img).filter(Boolean);
+    openShots(group.map(toShot), group.indexOf(img));
+  };
+
   const close = () => {
     box.hidden = true;
+    boxImg.removeAttribute('src');
+    if (themeMeta) themeMeta.content = pageTheme;
     document.body.style.overflow = document.body.dataset.prevOverflow || '';
     delete document.body.dataset.prevOverflow;
-    if (lastFocus instanceof HTMLElement) lastFocus.focus();
+    if (lastFocus instanceof HTMLElement) lastFocus.focus({ preventScroll: true });
     index = -1;
   };
 
   const step = (dir) => {
-    if (index < 0 || !group.length) return;
-    index = (index + dir + group.length) % group.length;
+    if (index < 0 || !shots.length) return;
+    index = (index + dir + shots.length) % shots.length;
     render();
   };
 
@@ -101,18 +135,11 @@ export function initLightbox({ root = document, getGroup }) {
 
   box.addEventListener('click', close);
   boxImg.addEventListener('click', (e) => e.stopPropagation());
-  document.getElementById('lbClose')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    close();
-  });
-  document.getElementById('lbPrev')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    step(-1);
-  });
-  document.getElementById('lbNext')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    step(1);
-  });
+  box.querySelector('.lightbox__bar')?.addEventListener('click', (e) => e.stopPropagation());
+  document.getElementById('lbClose')?.addEventListener('click', close);
+  document.getElementById('lbPrev')?.addEventListener('click', () => step(-1));
+  document.getElementById('lbNext')?.addEventListener('click', () => step(1));
+  window.addEventListener('resize', () => { if (!box.hidden) layout(); });
 
   // Swipe left / right on touch screens (a swipe never produces a click, so it
   // can't close the viewer by accident).
@@ -156,4 +183,6 @@ export function initLightbox({ root = document, getGroup }) {
       }
     }
   });
+
+  return { openShots };
 }

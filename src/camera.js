@@ -17,14 +17,16 @@ import { CAMERA_SHOTS } from './gallery-data.js';
    design handoff — don't "simplify" or round them.
    ============================================================ */
 
-const ACCENT = '#d9a25c';
+// Feeds the warm rim light: the camera stands in front of the page's yellow
+// (measured from the M3 photo), so that is what its edges pick up.
+const ACCENT = '#dde82d';
 const MESH_URL = './camera/camera-mesh.json';
 const TEXTURE_URLS = [
   './camera/camera-diffuse.png',
   './camera/camera-normal.jpg',
   './camera/camera-specgloss.png',
 ];
-const HINTS = ['PRESS START/STOP', 'NOW PRESS PLAY', 'PRESS DIAL/SET FOR THE NEXT FRAME'];
+const HINTS = ['Press START/STOP', 'Now press PLAY', 'Press the dial for the next frame'];
 const LCD_W = 1536;
 const LCD_H = 1024;
 

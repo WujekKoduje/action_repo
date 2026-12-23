@@ -12,24 +12,25 @@
   <meta property="og:image" content="https://lukaszmatysiak.art/images/hero.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lukaszmatysiak.art/camera.html" />
-  <meta name="theme-color" content="#050506" />
+  <meta name="theme-color" content="#dde82d" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 </head>
 <body>
 
-  <a class="cam-back" id="camBack" href="index.html#camera-experience">&larr; BACK TO PORTFOLIO</a>
+  <a class="cam-back" id="camBack" href="index.html#camera-experience">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    <span>Back to portfolio</span>
+  </a>
 
   <main class="cam">
     <div class="cam__stage">
-      <div class="cam__glow" aria-hidden="true"></div>
-
       <canvas class="cam__canvas" id="camCanvas" role="img"
               aria-label="Interactive 3D Canon EOS 5D Mark IV — scroll or swipe sideways to turn it around"></canvas>
       <canvas id="lcdTex" width="1536" height="1024" hidden></canvas>
 
-      <div class="cam__loading mono" id="camLoading">LOADING MODEL</div>
-      <div class="cam__failed mono" id="camFailed" hidden>
-        THIS PAGE NEEDS WEBGL<br />ENABLE HARDWARE ACCELERATION TO VIEW IT
+      <div class="cam__loading" id="camLoading">Loading the camera</div>
+      <div class="cam__failed" id="camFailed" hidden>
+        This page needs WebGL. Turn on hardware acceleration in your browser to view it.
       </div>
 
       <button class="hot" id="hotStart" type="button" tabindex="-1"><span></span><span></span></button>
@@ -37,24 +38,23 @@
       <button class="hot" id="hotSet" type="button" tabindex="-1" aria-label="Quick Control Dial / SET — next frame"><span></span><span></span></button>
 
       <div class="cam__hero" id="camHero">
-        <div class="mono cam__kicker">Łukasz Matysiak</div>
-        <h1 class="cam__title">Photography</h1>
+        <h1 class="cam__title"><span>Łukasz Matysiak</span> <span>Photography</span></h1>
       </div>
 
       <div class="cam__hint" id="camHint">
-        <div class="mono cam__hint-text" id="camHintText" aria-live="polite"></div>
+        <div class="cam__hint-text" id="camHintText" aria-live="polite"></div>
       </div>
 
       <div class="cam__cue" id="camCue">
         <button type="button" id="camAdvance" aria-label="Continue">
-          <span class="mono cam__cue-text">SWIPE, SCROLL OR PRESS</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a9ca3" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span>Swipe, scroll or press</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
       </div>
 
       <div class="cam__credit">
-        <div class="mono cam__site">lukaszmatysiak.art</div>
-        <div class="mono attr">Model "Canon EOS 5D Mark IV" by RAW (sketchfab.com/ocbsketch), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div>
+        <div class="cam__site">lukaszmatysiak.art</div>
+        <div class="attr">Model "Canon EOS 5D Mark IV" by RAW (sketchfab.com/ocbsketch), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div>
       </div>
     </div>
 
@@ -63,7 +63,7 @@
 
   <noscript>
     <div class="cam-noscript">
-      <p>THIS PAGE NEEDS JAVASCRIPT AND WEBGL.<br /><a href="index.html#camera-experience">&larr; BACK TO PORTFOLIO</a></p>
+      <p>This page needs JavaScript and WebGL.<br /><a href="index.html#camera-experience">Back to portfolio</a></p>
     </div>
   </noscript>
 

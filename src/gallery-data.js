@@ -59,7 +59,7 @@ export const SECTIONS = {
         "full": "./images/automotive-6-full.webp",
         "w": 1800,
         "h": 1200,
-        "alt": "Neon yellow widebody BMW M3 outside modern office building",
+        "alt": "Black BMW 7 Series E32 outside industrial warehouse",
         "chip": "FUJIFILM X-T3 · XF35mm F1.4 · 35mm · f/2 · 1/250s · ISO 640",
         "camera": "FUJIFILM X-T3 · XF35mm F1.4",
         "settings": "35mm · f/2 · 1/250s · ISO 640"
@@ -69,7 +69,7 @@ export const SECTIONS = {
         "full": "./images/automotive-7-full.webp",
         "w": 1800,
         "h": 1200,
-        "alt": "Black BMW 7 Series E32 outside industrial warehouse",
+        "alt": "Black Subaru WRX STI inside an industrial workshop",
         "chip": "FUJIFILM X-T3 · XF16-55mm F2.8 · 16mm · f/4 · 1/250s · ISO 1600",
         "camera": "FUJIFILM X-T3 · XF16-55mm F2.8",
         "settings": "16mm · f/4 · 1/250s · ISO 1600"
@@ -79,7 +79,7 @@ export const SECTIONS = {
         "full": "./images/automotive-8-full.webp",
         "w": 1800,
         "h": 1200,
-        "alt": "Grey Mercedes-AMG A45 outside modern office building",
+        "alt": "Neon yellow widebody BMW M3 outside modern office building",
         "chip": "FUJIFILM X-T3 · XF35mm F1.4 · 35mm · f/1.4 · 1/1600s · ISO 160",
         "camera": "FUJIFILM X-T3 · XF35mm F1.4",
         "settings": "35mm · f/1.4 · 1/1600s · ISO 160"
@@ -89,7 +89,7 @@ export const SECTIONS = {
         "full": "./images/automotive-9-full.webp",
         "w": 1800,
         "h": 1200,
-        "alt": "White Ford Focus RS by industrial bridge at sunset",
+        "alt": "Stanced black Seat Leon in a parking garage",
         "chip": "FUJIFILM X-T3 · XF35mm F1.4 · 35mm · f/4 · 1/1100s · ISO 640",
         "camera": "FUJIFILM X-T3 · XF35mm F1.4",
         "settings": "35mm · f/4 · 1/1100s · ISO 640"
@@ -99,7 +99,7 @@ export const SECTIONS = {
         "full": "./images/automotive-10-full.webp",
         "w": 1800,
         "h": 1200,
-        "alt": "Blue Audi RS3 Sportback parked at night by K2 building",
+        "alt": "White Ford Focus RS by industrial bridge at sunset",
         "chip": "FUJIFILM X-T3 · XF56mm F1.2 · 56mm · f/2 · 1/1400s · ISO 640",
         "camera": "FUJIFILM X-T3 · XF56mm F1.2",
         "settings": "56mm · f/2 · 1/1400s · ISO 640"
@@ -109,7 +109,7 @@ export const SECTIONS = {
         "full": "./images/automotive-11-full.webp",
         "w": 1800,
         "h": 1200,
-        "alt": "Black and white shot of Porsche Cayman GT4 RS on forest road",
+        "alt": "Grey Mercedes-AMG A45 outside modern office building",
         "chip": "FUJIFILM X-T3 · XF56mm F1.2 · 56mm · f/1.4 · 1/500s · ISO 640",
         "camera": "FUJIFILM X-T3 · XF56mm F1.2",
         "settings": "56mm · f/1.4 · 1/500s · ISO 640"
@@ -129,7 +129,7 @@ export const SECTIONS = {
         "full": "./images/automotive-13-full.webp",
         "w": 1800,
         "h": 1200,
-        "alt": "Stanced black Seat Leon in a parking garage",
+        "alt": "Blue Audi RS3 Sportback parked at night by K2 building",
         "chip": "FUJIFILM X-T3 · XF56mm F1.2 · 56mm · f/2.8 · 1.2s · ISO 800",
         "camera": "FUJIFILM X-T3 · XF56mm F1.2",
         "settings": "56mm · f/2.8 · 1.2s · ISO 800"
@@ -139,7 +139,7 @@ export const SECTIONS = {
         "full": "./images/automotive-14-full.webp",
         "w": 1800,
         "h": 1201,
-        "alt": "Black Subaru WRX STI inside an industrial workshop",
+        "alt": "Black and white shot of Porsche Cayman GT4 RS on forest road",
         "chip": "LEICA Q2 · SUMMILUX 28mm F1.7 · 28mm · f/1.7 · 1/1000s · ISO 100",
         "camera": "LEICA Q2 · SUMMILUX 28mm F1.7",
         "settings": "28mm · f/1.7 · 1/1000s · ISO 100"
@@ -791,7 +791,7 @@ export const SECTIONS = {
         "full": "./images/product-2-full.webp",
         "w": 1200,
         "h": 800,
-        "alt": "BYLD press tooling detail"
+        "alt": "BYLD production hall entrance"
       },
       {
         "src": "./images/product-3.webp",
@@ -805,14 +805,14 @@ export const SECTIONS = {
         "full": "./images/product-4-full.webp",
         "w": 1200,
         "h": 1800,
-        "alt": "BYLD WALLE machine control panel"
+        "alt": "BYLD press tooling detail"
       },
       {
         "src": "./images/product-5.webp",
         "full": "./images/product-5-full.webp",
         "w": 1200,
         "h": 800,
-        "alt": "BYLD production hall entrance"
+        "alt": "BYLD WALLE machine control panel"
       },
       {
         "src": "./images/product-6.webp",
@@ -826,7 +826,7 @@ export const SECTIONS = {
         "full": "./images/product-7-full.webp",
         "w": 1200,
         "h": 1800,
-        "alt": "Black folding knife closed, dark moody lighting"
+        "alt": "Black folding knife, blade open, dark moody lighting"
       },
       {
         "src": "./images/product-8.webp",
