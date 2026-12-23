@@ -244,7 +244,8 @@ a {
   background: var(--paint);
 }
 
-@media (max-width: 760px) {
+/* Upright phones only: held sideways there is no height to stack the text. */
+@media (max-width: 560px), (max-width: 760px) and (min-height: 520.02px) {
   .cam__hero {
     padding-top: 66px;
   }

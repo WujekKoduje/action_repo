@@ -10,6 +10,8 @@ import { paintOf, slugOf } from './paint.js';
 
 const SWIPE_MIN = 50; // px of horizontal travel that counts as a swipe
 const SIDE_SPACE = 230; // px beside the photo needed to move the bar next to it
+// A phone held sideways: too short for a bar under the photo (as in styles.css).
+const SIDEWAYS = window.matchMedia('(min-width: 561px) and (max-height: 520px)');
 const FOCUSABLE = 'button:not([hidden]):not([disabled])';
 
 // Photos open the viewer on click; this makes them reachable and operable from
@@ -55,12 +57,14 @@ export function initLightbox({ root = document, getGroup }) {
   let lastFocus = null;
 
   // A tall photo on a wide screen leaves room beside it: let it use the full
-  // height and move caption + controls into that room.
+  // height and move caption + controls into that room. On a phone held sideways
+  // every photo gets the full height.
   const layout = () => {
     const shot = shots[index];
     if (!shot) return;
     const free = (window.innerWidth - window.innerHeight * shot.ratio) / 2;
-    box.dataset.layout = free >= SIDE_SPACE ? 'side' : 'bar';
+    box.dataset.layout = SIDEWAYS.matches || free >= SIDE_SPACE ? 'side' : 'bar';
+    box.style.setProperty('--ar', shot.ratio.toFixed(4));
   };
 
   const render = () => {
@@ -139,7 +143,9 @@ export function initLightbox({ root = document, getGroup }) {
   document.getElementById('lbClose')?.addEventListener('click', close);
   document.getElementById('lbPrev')?.addEventListener('click', () => step(-1));
   document.getElementById('lbNext')?.addEventListener('click', () => step(1));
-  window.addEventListener('resize', () => { if (!box.hidden) layout(); });
+  const relayout = () => { if (!box.hidden) layout(); };
+  window.addEventListener('resize', relayout);
+  SIDEWAYS.addEventListener('change', relayout); // turning the phone
 
   // Swipe left / right on touch screens (a swipe never produces a click, so it
   // can't close the viewer by accident).
