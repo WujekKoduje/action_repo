@@ -48,32 +48,53 @@ function initForm() {
   const submitBtn = $('#formSubmit');
   if (!form) return;
 
-  const setError = (msg, field) => {
+  form.noValidate = true; // our own messages; without this script the browser's
+
+  // What is wrong with a field right now; '' when it is fine.
+  const { name, email, message } = form.elements;
+  const filled = (el) => el.value.trim() !== '';
+  const problems = new Map([
+    [name, () => (filled(name) ? '' : 'Please add your name.')],
+    [email, () => {
+      if (!filled(email)) return 'Please add your email address, so I can write back.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())
+        ? ''
+        : "This doesn't look like a full email address. Please check it for a typo.";
+    }],
+    [message, () => (filled(message) ? '' : 'Please write a few words about the shoot.')],
+  ]);
+
+  // Shown right under the field it is about.
+  const check = (field) => {
+    const text = problems.get(field)();
+    const note = $(`#${field.getAttribute('aria-describedby')}`);
+    note.textContent = text;
+    note.hidden = !text;
+    if (text) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    return !text;
+  };
+  // Once pointed out, it goes away the moment it is fixed.
+  problems.forEach((_, field) =>
+    field.addEventListener('input', () => {
+      if (field.hasAttribute('aria-invalid')) check(field);
+    })
+  );
+
+  const setError = (msg) => {
     errorEl.hidden = !msg;
-    errorEl.textContent = msg || '';
-    $$('[aria-invalid]', form).forEach((el) => el.removeAttribute('aria-invalid'));
-    if (field) {
-      field.setAttribute('aria-invalid', 'true');
-      field.focus();
-    }
+    errorEl.textContent = msg;
   };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const { name, email, message } = form.elements;
-    const empty = [name, email, message].filter((el) => !el.value.trim());
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
-
-    if (empty.length) {
-      setError('Please fill in your name, email and message.', empty[0]);
-      return;
-    }
-    if (!emailOk) {
-      setError('Please enter a valid email address.', email);
-      return;
-    }
     setError('');
+    const wrong = [...problems.keys()].filter((field) => !check(field));
+    if (wrong.length) {
+      wrong[0].focus();
+      return;
+    }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';

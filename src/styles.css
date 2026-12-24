@@ -12,6 +12,7 @@
   --ink-0: #131213; /* the black of the Leica in the hero photo */
   --quiet: #5c5a5c; /* secondary text on white, 6.8:1 */
   --rule: #dcdbdc;
+  --alert: #b0131c; /* form problems, 7:1 on white */
   --paint: var(--wall);
   --ink: var(--ink-0);
 
@@ -185,17 +186,21 @@ a, button, input, textarea, label {
   display: flex;
   align-items: center;
   gap: 24px;
-  height: var(--nav-h);
+  min-height: var(--nav-h); /* grows with very large text */
   padding: 0 var(--gutter);
   background: var(--paint);
   color: var(--ink);
   transition: background-color 0.25s, color 0.25s;
 }
 
+/* Very large text: the name takes two lines, so the buttons stay on screen. */
 .nav__name {
+  display: grid;
+  align-content: center;
+  min-height: 44px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  white-space: nowrap;
+  line-height: 1.1;
 }
 
 /* On the home page the hero already says the name at full size. */
@@ -253,6 +258,7 @@ a, button, input, textarea, label {
 
 .nav__actions {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 20px;
 }
@@ -299,7 +305,8 @@ a, button, input, textarea, label {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex: 0 0 var(--nav-h);
+  flex: none;
+  min-height: var(--nav-h);
 }
 
 .menu__head .nav__menu {
@@ -327,7 +334,7 @@ a, button, input, textarea, label {
 
 .menu__links .band {
   --rest: 1;
-  flex: 0 0 28%;
+  flex: 0 1 28%;
   height: 26px;
 }
 
@@ -621,6 +628,7 @@ figure img:focus-visible {
 
 .work__head {
   display: flex;
+  flex-wrap: wrap; /* only with very large text */
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
@@ -1415,6 +1423,15 @@ figure img:focus-visible {
   padding-bottom: 8px;
 }
 
+.form__input[aria-invalid] {
+  border-bottom-color: var(--alert);
+}
+
+.form__problem {
+  color: var(--alert);
+  font-weight: 500;
+}
+
 .form__textarea {
   min-height: 160px;
   resize: vertical;
@@ -1428,7 +1445,7 @@ figure img:focus-visible {
 
 .form__error {
   padding: 14px 18px;
-  background: #b0131c;
+  background: var(--alert);
   color: #fff;
   font-weight: 500;
 }
@@ -1455,6 +1472,11 @@ figure img:focus-visible {
   margin: 24px 0 32px;
   font-size: var(--t-lead);
   line-height: 1.3;
+}
+
+/* 404.html: the wall of the contact page, and the galleries beside it. */
+.missing {
+  padding: 28px var(--gutter) calc(28px + var(--safe-b)) clamp(20px, 5.4vw, 92px);
 }
 
 .noscript {
@@ -1488,7 +1510,8 @@ figure img:focus-visible {
 @media (max-width: 760px) {
   :root {
     --nav-h: 56px;
-    --t-title: clamp(2.875rem, 14vw, 4.25rem);
+    /* 18vw: with very large text the longest title still fits the screen. */
+    --t-title: min(18vw, clamp(2.875rem, 14vw, 4.25rem));
   }
 
   .kinetic {
@@ -1594,7 +1617,7 @@ figure img:focus-visible {
   }
 
   .footer__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .footer__col:first-child {
     grid-column: 1 / -1;

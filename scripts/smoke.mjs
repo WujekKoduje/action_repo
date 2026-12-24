@@ -3,7 +3,7 @@
  *
  * Builds nothing itself; run `npm run build` first (or use `npm test`, which
  * chains them). Serves `dist/` with `vite preview`, then:
- *   - fetches index.html + gallery.html and every gallery.html?section=<key>
+ *   - fetches index.html, contact.html, camera.html, 404.html and every gallery
  *   - extracts asset URLs from the HTML and from src/gallery-data.js
  *   - HEAD-checks every image / script / stylesheet resolves (200/304)
  *   - sanity-checks a few invariants (CNAME present, section counts, etc.)
@@ -13,10 +13,12 @@
 import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import sharp from 'sharp';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { smallWidth } from '../src/photo-sizes.js';
 import { speedOf } from '../src/connection.js';
+import { SITE } from './site.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 4183;
@@ -123,9 +125,9 @@ async function run() {
       s === 200 || s === 304 ? ok(`${u} → ${s}`) : fail(`${u} → ${s}`);
     }
     // Runtime-fetched model + textures (referenced from JS, so not in the HTML).
-    for (const f of ['camera-mesh.json', 'camera-diffuse.png', 'camera-normal.jpg', 'camera-specgloss.png']) {
-      const s = await head(`${BASE}/camera/${f}`);
-      s === 200 || s === 304 ? ok(`/camera/${f} → ${s}`) : fail(`/camera/${f} → ${s}`);
+    for (const f of ['camera-mesh.json', 'camera-diffuse.webp', 'camera-normal.jpg', 'camera-specgloss.webp']) {
+      const there = existsSync(resolve(ROOT, 'dist/camera', f));
+      there ? ok(`/camera/${f} is there`) : fail(`/camera/${f} is missing`);
     }
     // Self-hosted fonts: every woff2 referenced from the built stylesheets must resolve.
     console.log('\nself-hosted fonts:');
@@ -173,6 +175,72 @@ async function run() {
       const s = await head(BASE + u);
       s === 200 || s === 304 ? ok(`${u} → ${s}`) : fail(`${u} → ${s}`);
     }
+
+    // ---- what search engines and link previews read ----
+    console.log('\nsearch engines and link previews:');
+    const inDist = (address) => resolve(ROOT, 'dist', address.replace(SITE, '').replace(/^\.?\//, '') || 'index.html');
+    const tag = (html, name) => html.match(new RegExp(`<(?:meta (?:property|name)|link rel)="${name}" (?:content|href)="([^"]+)"`))?.[1];
+    const pages = { '': index, 'contact.html': contact, 'camera.html': camera };
+    for (const key of SECTION_ORDER) pages[`${key}.html`] = await readFile(inDist(`${key}.html`), 'utf8').catch(() => '');
+    for (const [path, html] of Object.entries(pages)) {
+      const bad = [];
+      if (tag(html, 'canonical') !== SITE + path) bad.push('canonical');
+      if (tag(html, 'og:url') !== SITE + path) bad.push('og:url');
+      if (tag(html, 'robots')) bad.push('hidden from search');
+      const image = tag(html, 'og:image');
+      const size = image && existsSync(inDist(image)) ? await sharp(inDist(image)).metadata() : {};
+      if (size.format !== 'jpeg' || size.width !== 1200 || size.height !== 630) bad.push('preview image');
+      bad.length ? fail(`/${path}: ${bad.join(', ')}`) : ok(`/${path || 'index.html'} can be found and has a preview image`);
+    }
+    for (const key of SECTION_ORDER) {
+      const html = pages[`${key}.html`];
+      const { title, items } = SECTIONS[key];
+      const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] || '{}');
+      const named = html.includes(`<title>${title.replace('&', '&amp;')} — `) && html.includes(`>${items.length} photos<`);
+      named && data.image?.length === items.length && data.image.every((i) => existsSync(inDist(i.contentUrl)))
+        ? ok(`${key}.html has its own title and lists ${items.length} photos`)
+        : fail(`${key}.html: title or photo list is wrong`);
+    }
+    JSON.parse(index.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] || '{}')['@graph']?.length === 2
+      ? ok('home page says whose site it is')
+      : fail('home page structured data is missing');
+    tag(gallery, 'robots') === 'noindex' && tag(gallery, 'og:image')
+      ? ok('gallery.html (the old address) stays out of search, with a preview image')
+      : fail('gallery.html: should be noindex and have a preview image');
+
+    const sitemap = await readFile(inDist('sitemap.xml'), 'utf8').catch(() => '');
+    const locs = [...sitemap.matchAll(/<(?:image:)?loc>([^<]+)</g)].map((m) => m[1]);
+    const total = SECTION_ORDER.reduce((n, k) => n + SECTIONS[k].items.length, 0);
+    locs.length === Object.keys(pages).length + total + 1 && locs.every((l) => l.startsWith(SITE) && existsSync(inDist(l)))
+      ? ok(`sitemap.xml lists ${Object.keys(pages).length} pages and ${total + 1} photos, all there`)
+      : fail(`sitemap.xml: ${locs.length} entries, missing ${locs.filter((l) => !existsSync(inDist(l))).join(', ') || 'some'}`);
+    (await readFile(inDist('robots.txt'), 'utf8').catch(() => '')).includes(`Sitemap: ${SITE}sitemap.xml`)
+      ? ok('robots.txt points to the sitemap')
+      : fail('robots.txt is missing or has no sitemap');
+
+    // ---- 404.html is shown at any address, so its links must not be relative to it ----
+    const missing = await readFile(inDist('404.html'), 'utf8').catch(() => '');
+    missing.includes('<base href="/" />') && missing.indexOf('<base') < missing.search(/ (?:src|href)="\.\//)
+      ? ok('404.html works at any depth')
+      : fail('404.html needs <base href="/" /> before its first link');
+
+    // ---- links between the pages, and the home screen icon ----
+    const all = { ...pages, 'gallery.html': gallery, '404.html': missing };
+    const dead = Object.entries(all).flatMap(([path, html]) =>
+      [...html.matchAll(/href="((?!https?:|#|\/)[^"#?]+)[^"]*"/g)].filter((m) => !existsSync(inDist(m[1]))).map((m) => `${path || 'index.html'} → ${m[1]}`)
+    );
+    dead.length === 0 ? ok('every link between the pages leads somewhere') : fail(`dead links: ${dead.join(', ')}`);
+    const icons = Object.values(all).every((html) => tag(html, 'apple-touch-icon'));
+    const icon = await sharp(inDist('apple-touch-icon.png')).metadata().catch(() => ({}));
+    icons && icon.width === 180 && icon.height === 180
+      ? ok('every page has the home screen icon')
+      : fail('apple-touch-icon is missing from a page, or not 180×180');
+
+    // ---- the form says what is wrong next to the field ----
+    const required = [...contact.matchAll(/<(?:input|textarea)[^>]* required[^>]*>/g)].map((m) => m[0].match(/aria-describedby="([^"]+)"/)?.[1]);
+    required.length === 3 && required.every((id) => id && contact.includes(`id="${id}"`))
+      ? ok('every required field has a place for its message')
+      : fail('contact form: a required field has no message element');
 
     // ---- every image referenced by the gallery data ----
     console.log('\ngallery-data images:');

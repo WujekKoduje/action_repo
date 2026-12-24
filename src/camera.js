@@ -22,9 +22,9 @@ import { CAMERA_SHOTS } from './gallery-data.js';
 const ACCENT = '#dde82d';
 const MESH_URL = './camera/camera-mesh.json';
 const TEXTURE_URLS = [
-  './camera/camera-diffuse.png',
+  './camera/camera-diffuse.webp',
   './camera/camera-normal.jpg',
-  './camera/camera-specgloss.png',
+  './camera/camera-specgloss.webp',
 ];
 const HINTS = ['Press START/STOP', 'Now press PLAY', 'Press the dial for the next frame'];
 const LCD_W = 1536;

@@ -13,9 +13,10 @@ replaced their look and kept their content and functions.
 | Page                          | What it is                                                                                                   |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `index.html`                  | Portfolio — hero with the **colour band** (one strip per photo; slide along it to look through all of them), "every frame matters", numbers, brand marquee, then five preview sections (**Automotive** with a randomized hero shot, **Portraits**, **Cars & People**, **Products**, **Pets**), each ending in a link to its full gallery, then contact and a footer. The **Camera Experience** section is commented out for now; the footer links to its page. |
-| `gallery.html?section=<key>`  | Full gallery for one section (`automotive`, `portraits`, `automotive-portraits`, `products`, `pets`). Uncropped rows, order (original / by colour) and size (S / M / L) switches, EXIF captions on automotive, client-side section switching from the nav. |
+| `automotive.html`, `portraits.html`, `automotive-portraits.html`, `products.html`, `pets.html` | The full galleries. Uncropped rows, order (original / by colour) and size (S / M / L, remembered) switches, EXIF captions on automotive, client-side switching between them from the nav. The five files are made from `gallery.html` by `scripts/gallery-pages.mjs`; the address from before, `gallery.html?section=<key>`, still works. |
 | `contact.html`                | Contact form (name / email / phone / message) that delivers by email through [Web3Forms](https://web3forms.com). Works without JS too (plain POST, redirected back to `contact.html?sent=1`). The nav's Contact link tracks the visitor's scroll position (`?from=<section>`) so *Back to portfolio* returns them where they were. |
 | `camera.html`                 | **Camera Experience** — a scroll/swipe-driven 3D Canon EOS 5D Mark IV on a hand-written WebGL 1.0 renderer. Turn it with scroll or a sideways drag; once its back faces you, START/STOP → PLAY → SET drive the rear monitor through a menu and 13 frames. Standalone styles (`src/camera.css`) — doesn't load the shared sheet. |
+| `404.html`                    | Shown by GitHub Pages for any address that doesn't exist. |
 
 ## Stack
 
@@ -28,7 +29,7 @@ replaced their look and kept their content and functions.
 | Data       | `src/gallery-data.js` — **generated** from `scripts/photo-manifest.mjs`; every photo, alt, EXIF and dimension, plus the camera-LCD frame list |
 | Images     | `public/images/*` — web-sized WebP (`<slug>.webp` grid + `<slug>-full.webp` lightbox), optimized logos, and the 13 camera-LCD frames (`camera-N.webp`, 1536×1024) |
 | Smaller copies | `public/small/*` (~45 KB, phones and laptop grids) and `public/thumbs/*` (~15 KB, previews) — **generated** by `scripts/paint.mjs` |
-| 3D model   | `public/camera/*` — mesh + textures for the Camera Experience, copied **verbatim** from the handoff (the textures are tuned; don't re-encode) |
+| 3D model   | `public/camera/*` — mesh + textures for the Camera Experience. The textures are tuned: two are lossless WebP (pixel for pixel the handoff's PNGs), the normal map is a 4:4:4 JPEG at quality 85, checked against the original in the rendered picture. Don't compress them further; the handoff's files are in git before December 2026 |
 | Fonts      | Self-hosted woff2 in `src/fonts/` (latin + latin-ext; SIL OFL): Archivo everywhere, plus Space Mono on the 3D camera's own screen. `@font-face` rules live in `src/fonts.css` / `src/fonts-camera.css`; the site makes no third-party requests |
 | Deploy     | GitHub Actions → GitHub Pages, custom domain `lukaszmatysiak.art` (`public/CNAME`)               |
 
@@ -103,11 +104,27 @@ npm run optimize:images -- --data-only
 
 Encoding is followed by `npm run paint`, which measures each photo's colour and
 writes `src/paint-data.js`, `public/thumbs/`, `public/small/` and the one-ink client logos in
-`public/marks/`. Run it by itself after adding or removing photos by hand;
+`public/marks/`, plus the link preview images in `public/share/` and the home
+screen icon. Run it by itself after adding or removing photos by hand;
 `npm test` fails if a photo has no colour.
 
 Edit photo metadata / ordering in `scripts/photo-manifest.mjs`, never in the
 generated `src/gallery-data.js`.
+
+### Search engines and link previews
+
+- Every gallery page gets its own title, description, preview image and photo
+  list (with credit) at build time: `scripts/gallery-pages.mjs`, with the texts
+  and the choice of preview photos in `scripts/site.mjs`. The same script writes
+  `sitemap.xml`.
+- Preview images are landscape JPEGs of 1200×630; apps crop other shapes.
+
+### Going back
+
+- An open photo is a step in the browser's history, so Back (or the swipe on a
+  phone) closes it. Closing leaves the page at the photo last looked at.
+- Switching galleries is a step too, and Back returns to the same place on the
+  page. Both are in `src/lightbox.js` and `src/gallery.js`.
 
 ### Slow connections
 

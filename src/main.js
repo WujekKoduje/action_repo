@@ -138,7 +138,8 @@ function initHero(viewer) {
     restTimer = setTimeout(() => show(home), REST_MS);
   };
   const stay = () => clearTimeout(restTimer);
-  const openHere = () => viewer.openShots(viewerShots(), index);
+  // Closing leaves the band at the photo last looked at.
+  const openHere = () => viewer.openShots(viewerShots(), index, (i) => show(i));
 
   const follow = (e) => {
     const at = bandPosition(band, slugs.length, e.clientX);
