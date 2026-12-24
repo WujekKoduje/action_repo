@@ -9,6 +9,7 @@
   --paint: #dde82d; /* measured from automotive-8 (scripts/paint.mjs) */
   --ink: #131213;
   --gutter: clamp(20px, 2.8vw, 48px);
+  --hint-half: 12rem; /* half the longest instruction, and some air */
 }
 
 *,
@@ -148,11 +149,14 @@ a {
   line-height: 0.95;
 }
 
+/* The camera is drawn to the height of the stage: seen from the back it ends at
+   82%. The instruction sits in the middle of what is left under it, at any
+   height. The cue is gone by then. */
 .cam__hint {
   position: absolute;
-  bottom: 96px;
+  bottom: 9%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, 50%);
   pointer-events: none;
   transition: opacity 0.4s ease;
 }
@@ -198,7 +202,7 @@ a {
   position: absolute;
   left: var(--gutter);
   bottom: 20px;
-  max-width: 30%;
+  max-width: min(30%, 50% - var(--gutter) - var(--hint-half)); /* clear of the instruction */
   font-size: 0.8125rem;
   line-height: 1.45;
 }
@@ -256,7 +260,8 @@ a {
     flex: 0 0 100%;
   }
   .cam__hint {
-    bottom: 150px;
+    bottom: min(150px, 20%); /* between the camera and the credit */
+    transform: translateX(-50%);
   }
   .cam__hint-text {
     font-size: 1.125rem;
@@ -283,7 +288,7 @@ a {
   }
 }
 
-/* A phone on its side: the title would sit on the camera. */
+/* A phone on its side: the title would sit on the camera, the credit beside it. */
 @media (min-width: 561px) and (max-height: 520px) {
   .cam__hero {
     padding-top: 54px;
@@ -291,11 +296,20 @@ a {
   .cam__title {
     font-size: 2rem;
   }
-  .cam__hint {
-    bottom: 58px;
+  .cam__hint-text {
+    font-size: 1.125rem;
   }
   .cam__cue {
     bottom: 4px;
+  }
+  .cam__cue button {
+    gap: 0;
+    padding: 0 22px;
+  }
+  .cam__credit {
+    bottom: 10px;
+    max-width: max(9.75rem, 21%);
+    font-size: 0.75rem;
   }
 }
 
