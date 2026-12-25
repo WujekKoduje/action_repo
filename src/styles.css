@@ -1450,9 +1450,35 @@ figure img:focus-visible {
   font-weight: 500;
 }
 
+.form__error a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .form .btn {
   justify-self: start;
   min-width: 180px;
+}
+
+.privacy {
+  max-width: 62ch;
+  line-height: 1.5;
+}
+
+.privacy summary {
+  width: fit-content;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.privacy p {
+  margin-top: 12px;
+}
+
+.privacy a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .contact-sent {

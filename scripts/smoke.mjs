@@ -116,6 +116,9 @@ async function run() {
     ['name', 'email', 'message'].every((f) => contact.includes(`name="${f}"`))
       ? ok('contact form has name/email/message fields')
       : fail('contact form is missing a required field');
+    /<details[^>]* id="privacy"[\s\S]*web3forms\.com\/privacy/.test(contact)
+      ? ok('contact form says how the details are used')
+      : fail('contact form is missing its privacy note');
 
     // ---- camera.html ----
     console.log('\ncamera.html:');
