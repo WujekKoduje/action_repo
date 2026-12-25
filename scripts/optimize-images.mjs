@@ -11,6 +11,8 @@
  *
  * Usage:
  *   node scripts/optimize-images.mjs [path-to-uploads-dir]
+ *     --new        encode only the photos that have no files yet
+ *     --data-only  encode nothing, just rewrite gallery-data.js
  */
 import { existsSync } from 'node:fs';
 import { mkdir, writeFile, copyFile, readdir, rm } from 'node:fs/promises';
@@ -25,6 +27,9 @@ const OUT_DIR = join(REPO_ROOT, 'public', 'images');
 const DATA_FILE = join(REPO_ROOT, 'src', 'gallery-data.js');
 
 const DATA_ONLY = process.argv.includes('--data-only');
+const NEW_ONLY = process.argv.includes('--new');
+// Neither touches the hero, the logos and the camera frames.
+const PARTIAL = DATA_ONLY || NEW_ONLY;
 
 const SRC_DIR =
   process.argv.find((a) => !a.startsWith('-') && a !== process.argv[0] && a !== process.argv[1]) ||
@@ -36,7 +41,7 @@ const LCD = { w: 1536, h: 1024, q: 80 };
 
 // Per-role output sizing. `display` feeds the on-page grids; `full` feeds the
 // lightbox. Automotive shots double as the full-bleed portfolio hero, so they
-// get a larger display size.
+// get a larger display size; upright ones never do.
 const SIZING = {
   automotive: { display: 1800, displayQ: 78, full: 2200, fullQ: 80 },
   default: { display: 1200, displayQ: 76, full: 2000, fullQ: 78 },
@@ -98,7 +103,8 @@ async function run() {
   const kept = [];
 
   // ---- Hero -------------------------------------------------------------
-  if (!DATA_ONLY) {
+  if (NEW_ONLY) produced.add('hero.webp');
+  if (!PARTIAL) {
     const src = join(SRC_DIR, HERO.file);
     if (existsSync(src)) {
       await makeWebp(src, join(OUT_DIR, 'hero.webp'), 2560, 82);
@@ -114,7 +120,6 @@ async function run() {
   const data = {};
   for (const key of SECTION_ORDER) {
     const section = SECTIONS[key];
-    const sizing = SIZING[key] || SIZING.default;
     const items = [];
     for (const item of section.items) {
       const display = `${item.slug}.webp`;
@@ -123,17 +128,21 @@ async function run() {
       // `item.dir` lets a photo come from a folder other than the handoff's
       // uploads (e.g. a later WeTransfer whose names would collide).
       const src = join(item.dir || SRC_DIR, item.file);
-      if (DATA_ONLY || !existsSync(src)) {
-        if (!existsSync(join(OUT_DIR, display)) || !existsSync(join(OUT_DIR, full))) {
+      const done = existsSync(join(OUT_DIR, display)) && existsSync(join(OUT_DIR, full));
+      if (DATA_ONLY || (NEW_ONLY && done) || !existsSync(src)) {
+        if (!done) {
           missing.push(DATA_ONLY ? display : item.file);
           continue;
         }
-        if (!DATA_ONLY) kept.push(item.file);
+        if (!PARTIAL) kept.push(item.file);
         const m = await sharp(join(OUT_DIR, display)).metadata();
         dim = { w: m.width, h: m.height };
       } else {
-        dim = await makeWebp(src, join(OUT_DIR, display), sizing.display, sizing.displayQ);
-        await makeWebp(src, join(OUT_DIR, full), sizing.full, sizing.fullQ);
+        const { autoOrient } = await sharp(src).metadata();
+        const upright = autoOrient.height > autoOrient.width;
+        const sizing = (!upright && SIZING[key]) || SIZING.default;
+        dim = await makeWebp(src, join(OUT_DIR, display), sizing.display, item.quality ?? sizing.displayQ);
+        await makeWebp(src, join(OUT_DIR, full), sizing.full, item.quality ?? sizing.fullQ);
       }
       produced.add(display);
       produced.add(full);
@@ -158,9 +167,9 @@ async function run() {
   for (const shot of CAMERA_SHOTS) {
     const out = `${shot.slug}.webp`;
     const shotSrc = join(SRC_DIR, shot.file);
-    if (DATA_ONLY || !existsSync(shotSrc)) {
+    if (PARTIAL || !existsSync(shotSrc)) {
       if (!existsSync(join(OUT_DIR, out))) { missing.push(DATA_ONLY ? out : shot.file); continue; }
-      if (!DATA_ONLY) kept.push(shot.file);
+      if (!PARTIAL) kept.push(shot.file);
     } else {
       const src = shotSrc;
       await sharp(src)
@@ -176,7 +185,7 @@ async function run() {
 
   // ---- Logos --------------------------------------------------------
   for (const logo of LOGOS) {
-    if (DATA_ONLY) { produced.add(logo.out); continue; }
+    if (PARTIAL) { produced.add(logo.out); continue; }
     const src = join(SRC_DIR, logo.file);
     if (!existsSync(src)) {
       if (existsSync(join(OUT_DIR, logo.out))) {
@@ -211,7 +220,7 @@ async function run() {
   <path fill="#e233aa" d="M22 15h5v15h-5z"/>
   <path fill="#bf8b68" d="M27 21h3v9h-3z"/>
 </svg>\n`;
-  if (!DATA_ONLY) {
+  if (!PARTIAL) {
     await writeFile(join(REPO_ROOT, 'public', 'favicon.svg'), favicon, 'utf8');
     produced.add('favicon.svg');
     console.log('  ok    favicon.svg');

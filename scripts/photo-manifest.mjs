@@ -15,13 +15,18 @@
  *   camera   – EXIF line 1 (automotive only)   e.g. "FUJIFILM X-T3 · XF56mm F1.2"
  *   settings – EXIF line 2 (automotive only)   e.g. "56mm · f/4 · 1/240s · ISO 160"
  *   caption  – italic hover caption (portraits / cars & people)
+ *   quality  – optional: WebP quality, for a photo so full of fine detail that
+ *              the usual one makes a very heavy file
  */
 
-/** @typedef {{file:string, dir?:string, slug:string, alt:string, camera?:string, settings?:string, caption?:string}} Photo */
+/** @typedef {{file:string, dir?:string, slug:string, alt:string, camera?:string, settings?:string, caption?:string, quality?:number}} Photo */
 
 // WeTransfer of 2026-11-06 — its names (image00001…) collide with different
 // photos in the handoff uploads, hence the per-item `dir`.
 const WT_2026_11 = 'C:/Users/LukaszMatysiak/Downloads/wetransfer_image00001-jpeg_2026-11-06_1042';
+
+// WeTransfer of 2026-12-25, same names again.
+const WT_2026_12 = 'C:/Users/LukaszMatysiak/Downloads/wetransfer_image00001-jpeg_2026-12-25_1247';
 
 // Portraits saved straight into Downloads on 2026-11-27 (shot 16 + 21 Nov).
 const DL_2026_11_27 = 'C:/Users/LukaszMatysiak/Downloads';
@@ -60,6 +65,23 @@ export const SECTIONS = {
       // 28 / 29 carry no EXIF (cropped exports), so they have no camera chip.
       { dir: WT_2026_11, file: 'image00005.jpeg', slug: 'automotive-28', alt: 'Yellow Ferrari Testarossa from behind on a seafront promenade' },
       { dir: WT_2026_11, file: 'image00006.jpeg', slug: 'automotive-29', alt: 'Yellow Ferrari Testarossa head-on on a seafront promenade' },
+      // Was cars-1 in Cars & People, but nobody can be seen in it.
+      { file: 'photos-1787779976063-y6kn.jpg', slug: 'automotive-30', alt: 'Blue BMW M2 drifting through smoke on a forest road', camera: 'FUJIFILM X-T3 · XF16-55mm F2.8', settings: '52mm · f/4 · 1/500s · ISO 2000' },
+      // Uprights come in twos, so they pair up in a row on phones.
+      { dir: WT_2026_12, file: 'image00001.jpeg', slug: 'automotive-31', alt: 'Yellow Audi R8 from behind, half covered in snow foam in a dark car wash', camera: 'FUJIFILM X-T20 · XF35mm F1.4', settings: '35mm · f/2.8 · 1/600s · ISO 400' },
+      { dir: WT_2026_12, file: 'image00002.jpeg', slug: 'automotive-32', alt: 'Orange Ford Mustang GT on a forest road covered in autumn leaves', camera: 'FUJIFILM X-T20 · XF18-55mm F2.8-4', settings: '55mm · f/4 · 1/60s · ISO 3200', quality: 62 },
+      { dir: WT_2026_12, file: 'image00003.jpeg', slug: 'automotive-33', alt: 'Lime green widebody BMW M3 on a curving concrete car park ramp', camera: 'FUJIFILM X-T3 · Viltrox AF 13mm F1.4', settings: '13mm · f/4 · 1/1800s · ISO 160' },
+      { dir: WT_2026_12, file: 'image00013.jpeg', slug: 'automotive-34', alt: 'Grey Mercedes-AMG A45 from behind, dry grasses and an office building in the background', camera: 'FUJIFILM X-T3 · XF56mm F1.2', settings: '56mm · f/1.2 · 1/550s · ISO 640' },
+      { dir: WT_2026_12, file: 'image00012.jpeg', slug: 'automotive-35', alt: 'Blue Audi RS3 Sportback at night by the lit stairs of a railway station', camera: 'FUJIFILM X-T3 · XF35mm F1.4', settings: '35mm · f/1.4 · 1/200s · ISO 8000' },
+      { dir: WT_2026_12, file: 'image00008.jpeg', slug: 'automotive-36', alt: 'Close view of a dark green Audi RS5 headlight and grille at dusk', camera: 'FUJIFILM X-T3 · XF56mm F1.2', settings: '56mm · f/1.2 · 1/500s · ISO 640' },
+      { dir: WT_2026_12, file: 'image00006.jpeg', slug: 'automotive-37', alt: 'Lime green widebody BMW M3 from behind among concrete car park pillars', camera: 'FUJIFILM X-T20 · XF35mm F1.4', settings: '35mm · f/2.8 · 1/340s · ISO 400' },
+      { dir: WT_2026_12, file: 'image00009.jpeg', slug: 'automotive-38', alt: 'Audi RS5 from behind on wet tarmac under a pink and purple sunset', camera: 'FUJIFILM X-T3 · XF35mm F1.4', settings: '35mm · f/2 · 1/125s · ISO 640' },
+      { dir: WT_2026_12, file: 'image00007.jpeg', slug: 'automotive-39', alt: 'Black BMW M4 Competition head-on in fresh snow', camera: 'FUJIFILM X-T3 · XF56mm F1.2', settings: '56mm · f/1.2 · 1/2200s · ISO 640' },
+      { dir: WT_2026_12, file: 'image00004.jpeg', slug: 'automotive-40', alt: 'Close front view of a black BMW 7 Series E32 against a black and grey wall', camera: 'FUJIFILM X-T3 · XF35mm F1.4', settings: '35mm · f/2.8 · 1/170s · ISO 640' },
+      { dir: WT_2026_12, file: 'image00005.jpeg', slug: 'automotive-41', alt: 'Black BMW 7 Series E32 in front of a tall black and grey building', camera: 'FUJIFILM X-T3 · XF35mm F1.4', settings: '35mm · f/2.8 · 1/320s · ISO 640' },
+      { dir: WT_2026_12, file: 'image00014.jpeg', slug: 'automotive-42', alt: 'White Ford Focus RS from behind by an industrial pipe bridge at sunset', camera: 'FUJIFILM X-T3 · XF56mm F1.2', settings: '56mm · f/2 · 1/2000s · ISO 640' },
+      { dir: WT_2026_12, file: 'image00010.jpeg', slug: 'automotive-43', alt: 'Black BMW 7 Series E32 driving past a glass office building at dusk', camera: 'FUJIFILM X-T3 · XF56mm F1.2', settings: '56mm · f/1.2 · 1/950s · ISO 640' },
+      { dir: WT_2026_12, file: 'image00011.jpeg', slug: 'automotive-44', alt: 'Black BMW 7 Series E32 below a copper-coloured office building in evening light', camera: 'FUJIFILM X-T3 · XF35mm F1.4', settings: '35mm · f/1.4 · 1/1100s · ISO 640' },
     ],
   },
 
@@ -115,7 +137,6 @@ export const SECTIONS = {
     title: 'Cars & People',
     navLabel: '03 CARS & PEOPLE',
     items: [
-      { file: 'photos-1787779976063-y6kn.jpg', slug: 'cars-1', alt: 'Blue BMW M2 drifting through smoke on a forest road', caption: 'Blue M2, sideways through the smoke.' },
       { file: 'photos-1787780287260-mq7k.jpg', slug: 'cars-2', alt: 'Portrait in pink tracksuit with green Audi RS5', caption: 'Pink tracksuit against a green RS5.' },
       { file: 'photos-1787780248177-52ls.jpg', slug: 'cars-3', alt: 'Portrait with green Audi RS5', caption: 'Studio-style portrait beside the green RS5.' },
       { file: '20260613-DSCF5403.JPG', slug: 'cars-4', alt: 'Woman leaning against green Audi RS5 by rusty gate', caption: 'Wide jeans, weathered gate, green RS5.' },

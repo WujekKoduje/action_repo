@@ -267,6 +267,156 @@ export const SECTIONS = {
         "w": 1800,
         "h": 2250,
         "alt": "Yellow Ferrari Testarossa head-on on a seafront promenade"
+      },
+      {
+        "src": "./images/automotive-30.webp",
+        "full": "./images/automotive-30-full.webp",
+        "w": 1800,
+        "h": 1200,
+        "alt": "Blue BMW M2 drifting through smoke on a forest road",
+        "chip": "FUJIFILM X-T3 · XF16-55mm F2.8 · 52mm · f/4 · 1/500s · ISO 2000",
+        "camera": "FUJIFILM X-T3 · XF16-55mm F2.8",
+        "settings": "52mm · f/4 · 1/500s · ISO 2000"
+      },
+      {
+        "src": "./images/automotive-31.webp",
+        "full": "./images/automotive-31-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Yellow Audi R8 from behind, half covered in snow foam in a dark car wash",
+        "chip": "FUJIFILM X-T20 · XF35mm F1.4 · 35mm · f/2.8 · 1/600s · ISO 400",
+        "camera": "FUJIFILM X-T20 · XF35mm F1.4",
+        "settings": "35mm · f/2.8 · 1/600s · ISO 400"
+      },
+      {
+        "src": "./images/automotive-32.webp",
+        "full": "./images/automotive-32-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Orange Ford Mustang GT on a forest road covered in autumn leaves",
+        "chip": "FUJIFILM X-T20 · XF18-55mm F2.8-4 · 55mm · f/4 · 1/60s · ISO 3200",
+        "camera": "FUJIFILM X-T20 · XF18-55mm F2.8-4",
+        "settings": "55mm · f/4 · 1/60s · ISO 3200"
+      },
+      {
+        "src": "./images/automotive-33.webp",
+        "full": "./images/automotive-33-full.webp",
+        "w": 1800,
+        "h": 1200,
+        "alt": "Lime green widebody BMW M3 on a curving concrete car park ramp",
+        "chip": "FUJIFILM X-T3 · Viltrox AF 13mm F1.4 · 13mm · f/4 · 1/1800s · ISO 160",
+        "camera": "FUJIFILM X-T3 · Viltrox AF 13mm F1.4",
+        "settings": "13mm · f/4 · 1/1800s · ISO 160"
+      },
+      {
+        "src": "./images/automotive-34.webp",
+        "full": "./images/automotive-34-full.webp",
+        "w": 1800,
+        "h": 1200,
+        "alt": "Grey Mercedes-AMG A45 from behind, dry grasses and an office building in the background",
+        "chip": "FUJIFILM X-T3 · XF56mm F1.2 · 56mm · f/1.2 · 1/550s · ISO 640",
+        "camera": "FUJIFILM X-T3 · XF56mm F1.2",
+        "settings": "56mm · f/1.2 · 1/550s · ISO 640"
+      },
+      {
+        "src": "./images/automotive-35.webp",
+        "full": "./images/automotive-35-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Blue Audi RS3 Sportback at night by the lit stairs of a railway station",
+        "chip": "FUJIFILM X-T3 · XF35mm F1.4 · 35mm · f/1.4 · 1/200s · ISO 8000",
+        "camera": "FUJIFILM X-T3 · XF35mm F1.4",
+        "settings": "35mm · f/1.4 · 1/200s · ISO 8000"
+      },
+      {
+        "src": "./images/automotive-36.webp",
+        "full": "./images/automotive-36-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Close view of a dark green Audi RS5 headlight and grille at dusk",
+        "chip": "FUJIFILM X-T3 · XF56mm F1.2 · 56mm · f/1.2 · 1/500s · ISO 640",
+        "camera": "FUJIFILM X-T3 · XF56mm F1.2",
+        "settings": "56mm · f/1.2 · 1/500s · ISO 640"
+      },
+      {
+        "src": "./images/automotive-37.webp",
+        "full": "./images/automotive-37-full.webp",
+        "w": 1800,
+        "h": 1200,
+        "alt": "Lime green widebody BMW M3 from behind among concrete car park pillars",
+        "chip": "FUJIFILM X-T20 · XF35mm F1.4 · 35mm · f/2.8 · 1/340s · ISO 400",
+        "camera": "FUJIFILM X-T20 · XF35mm F1.4",
+        "settings": "35mm · f/2.8 · 1/340s · ISO 400"
+      },
+      {
+        "src": "./images/automotive-38.webp",
+        "full": "./images/automotive-38-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Audi RS5 from behind on wet tarmac under a pink and purple sunset",
+        "chip": "FUJIFILM X-T3 · XF35mm F1.4 · 35mm · f/2 · 1/125s · ISO 640",
+        "camera": "FUJIFILM X-T3 · XF35mm F1.4",
+        "settings": "35mm · f/2 · 1/125s · ISO 640"
+      },
+      {
+        "src": "./images/automotive-39.webp",
+        "full": "./images/automotive-39-full.webp",
+        "w": 1800,
+        "h": 1200,
+        "alt": "Black BMW M4 Competition head-on in fresh snow",
+        "chip": "FUJIFILM X-T3 · XF56mm F1.2 · 56mm · f/1.2 · 1/2200s · ISO 640",
+        "camera": "FUJIFILM X-T3 · XF56mm F1.2",
+        "settings": "56mm · f/1.2 · 1/2200s · ISO 640"
+      },
+      {
+        "src": "./images/automotive-40.webp",
+        "full": "./images/automotive-40-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Close front view of a black BMW 7 Series E32 against a black and grey wall",
+        "chip": "FUJIFILM X-T3 · XF35mm F1.4 · 35mm · f/2.8 · 1/170s · ISO 640",
+        "camera": "FUJIFILM X-T3 · XF35mm F1.4",
+        "settings": "35mm · f/2.8 · 1/170s · ISO 640"
+      },
+      {
+        "src": "./images/automotive-41.webp",
+        "full": "./images/automotive-41-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Black BMW 7 Series E32 in front of a tall black and grey building",
+        "chip": "FUJIFILM X-T3 · XF35mm F1.4 · 35mm · f/2.8 · 1/320s · ISO 640",
+        "camera": "FUJIFILM X-T3 · XF35mm F1.4",
+        "settings": "35mm · f/2.8 · 1/320s · ISO 640"
+      },
+      {
+        "src": "./images/automotive-42.webp",
+        "full": "./images/automotive-42-full.webp",
+        "w": 1800,
+        "h": 1200,
+        "alt": "White Ford Focus RS from behind by an industrial pipe bridge at sunset",
+        "chip": "FUJIFILM X-T3 · XF56mm F1.2 · 56mm · f/2 · 1/2000s · ISO 640",
+        "camera": "FUJIFILM X-T3 · XF56mm F1.2",
+        "settings": "56mm · f/2 · 1/2000s · ISO 640"
+      },
+      {
+        "src": "./images/automotive-43.webp",
+        "full": "./images/automotive-43-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Black BMW 7 Series E32 driving past a glass office building at dusk",
+        "chip": "FUJIFILM X-T3 · XF56mm F1.2 · 56mm · f/1.2 · 1/950s · ISO 640",
+        "camera": "FUJIFILM X-T3 · XF56mm F1.2",
+        "settings": "56mm · f/1.2 · 1/950s · ISO 640"
+      },
+      {
+        "src": "./images/automotive-44.webp",
+        "full": "./images/automotive-44-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Black BMW 7 Series E32 below a copper-coloured office building in evening light",
+        "chip": "FUJIFILM X-T3 · XF35mm F1.4 · 35mm · f/1.4 · 1/1100s · ISO 640",
+        "camera": "FUJIFILM X-T3 · XF35mm F1.4",
+        "settings": "35mm · f/1.4 · 1/1100s · ISO 640"
       }
     ]
   },
@@ -582,14 +732,6 @@ export const SECTIONS = {
   "automotive-portraits": {
     "title": "Cars & People",
     "items": [
-      {
-        "src": "./images/cars-1.webp",
-        "full": "./images/cars-1-full.webp",
-        "w": 1200,
-        "h": 800,
-        "alt": "Blue BMW M2 drifting through smoke on a forest road",
-        "caption": "Blue M2, sideways through the smoke."
-      },
       {
         "src": "./images/cars-2.webp",
         "full": "./images/cars-2-full.webp",

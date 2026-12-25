@@ -268,6 +268,12 @@ async function run() {
       ? ok(`all ${slugs.length} photos have a colour and a strip in the band`)
       : fail(`run "npm run paint": no colour or strip for ${unpainted.join(', ') || 'removed photos'}`);
     // vite preview answers unknown paths with the home page, so look at the type.
+    // The home page's band: horizontal photos and the Leica (initHero), at most 100.
+    const wide = SECTION_ORDER.flatMap((k) => SECTIONS[k].items).filter((it) => it.w > it.h).length + 1;
+    index.includes(`look through ${wide} photos<`) && index.includes(`aria-valuemax="${wide}"`) && wide <= 100
+      ? ok(`the home page's band holds ${wide} photos`)
+      : fail(`the home page's band holds ${wide} photos: index.html must say so, and 100 is the limit`);
+
     const derived = ['small/hero.webp', ...slugs.flatMap((s) => [`thumbs/${s}.webp`, `small/${s}.webp`])];
     const lost = (
       await Promise.all(
@@ -320,7 +326,7 @@ async function run() {
 
     // ---- invariants ----
     console.log('\ninvariants:');
-    const expected = { automotive: 27, portraits: 38, 'automotive-portraits': 24, products: 15, pets: 9 };
+    const expected = { automotive: 42, portraits: 38, 'automotive-portraits': 23, products: 15, pets: 9 };
     for (const [k, n] of Object.entries(expected)) {
       SECTIONS[k]?.items.length === n
         ? ok(`${k}: ${n} photos`)
