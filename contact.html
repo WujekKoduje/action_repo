@@ -113,8 +113,17 @@
           <textarea class="form__input form__textarea" id="fieldMessage" name="message" required rows="5" placeholder="Tell me about your project or the shoot you have in mind..." aria-describedby="messageProblem"></textarea>
           <p class="form__problem" id="messageProblem" hidden></p>
         </div>
-        <p class="form__error" id="formError" role="alert" hidden></p>
+        <p class="form__error" id="formError" role="alert" hidden>Your message couldn't be sent. Please try again, or write to me <a href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer">on Instagram</a>.</p>
         <button class="btn" type="submit" id="formSubmit">Send</button>
+
+        <!-- Facts about Web3Forms: docs.web3forms.com/getting-started/faq (December 2026).
+             The three years are its default; change the text if the form's setting changes. -->
+        <details class="privacy" id="privacy">
+          <summary>How I use your details</summary>
+          <p>I'm Łukasz Matysiak, a photographer in Kraków, and I'm responsible for the details you send here. I use them only to answer you and, if we go ahead, to arrange your shoot. The legal basis is Article 6(1)(b) and (f) of the GDPR: taking steps you asked for before an agreement, and my interest in answering messages.</p>
+          <p>The form is run by Web3Forms (Web3Creative, India), which emails me your message and keeps a copy for up to three years. It uses servers in the United States and may also store your IP address, your browser type and the time you wrote. More in the <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms privacy policy</a>.</p>
+          <p>You can ask me to show, correct or delete your details, or object to my using them. Write to me with this form or <a href="https://www.instagram.com/wujekbaca/" target="_blank" rel="noopener noreferrer">on Instagram</a>. You can also complain to the Polish data protection authority, <a href="https://uodo.gov.pl/" target="_blank" rel="noopener noreferrer">UODO</a>.</p>
+        </details>
       </form>
       <noscript>
         <p class="noscript">This form needs JavaScript for inline confirmation, but works without it too —

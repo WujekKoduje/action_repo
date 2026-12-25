@@ -81,15 +81,10 @@ function initForm() {
     })
   );
 
-  const setError = (msg) => {
-    errorEl.hidden = !msg;
-    errorEl.textContent = msg;
-  };
-
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    setError('');
+    errorEl.hidden = true;
     const wrong = [...problems.keys()].filter((field) => !check(field));
     if (wrong.length) {
       wrong[0].focus();
@@ -109,7 +104,7 @@ function initForm() {
       if (!data.success) throw new Error(data.message || 'Submission failed.');
       showSent({ focus: true });
     } catch {
-      setError("Couldn't send your message — please try again, or email me directly via Instagram.");
+      errorEl.hidden = false;
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send';
     }
