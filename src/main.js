@@ -309,7 +309,29 @@ function initEmerge() {
   window.addEventListener('scroll', passed, { passive: true });
 }
 
-/* ---------- Scroll-driven: nav colour, active link, kinetic line, parallax ---------- */
+/* ---------- "Every frame matters" slides together ----------
+   One glide, started when the line comes into view, and not tied to the scroll
+   position: a flick on a phone passes this line in a few frames, iOS runs
+   scripts at half the rate it scrolls at, and its folding address bar changes
+   the window height halfway through. */
+function initKinetic() {
+  const line = $('#kinetic');
+  if (!line || prefersReducedMotion || !('IntersectionObserver' in window)) return;
+  if (line.getBoundingClientRect().top < window.innerHeight) return; // already on screen
+
+  line.classList.add('is-apart');
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      line.classList.remove('is-apart');
+    },
+    { rootMargin: '0px 0px -12% 0px' }
+  );
+  io.observe(line);
+}
+
+/* ---------- Scroll-driven: nav colour, active link, parallax ---------- */
 // Sections tracked to build the Contact link's "?from=" — includes the bottom
 // #contact teaser itself, which has no nav link of its own.
 const CONTACT_FROM_SECTIONS = [
@@ -353,7 +375,6 @@ function initScrollFx() {
   const navLinks = $$('#navLinks .nav__link');
   const fields = $$('[data-field]');
   const parallaxEls = $$('[data-parallax]');
-  const kineticEls = $$('[data-kinetic]');
 
   navLinks.forEach((a) =>
     a.style.setProperty('--mark', paintOf(SECTION_PAINT[a.dataset.target])[0])
@@ -390,18 +411,6 @@ function initScrollFx() {
 
     if (prefersReducedMotion) return;
 
-    kineticEls.forEach((el) => {
-      if (el.dataset.kineticDone) return;
-      const dir = parseFloat(el.dataset.kinetic);
-      const top = el.parentElement.getBoundingClientRect().top;
-      const progress = Math.min(1, Math.max(0, (vh * 0.95 - top) / (vh * 0.45)));
-      el.style.transform = `translateX(${((1 - progress) * dir * 14).toFixed(2)}vw)`;
-      if (progress >= 1) {
-        el.style.transform = '';
-        el.dataset.kineticDone = '1';
-      }
-    });
-
     parallaxEls.forEach((el) => {
       const rect = el.parentElement.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > vh) return;
@@ -433,6 +442,7 @@ function boot() {
   initReel();
   initContactLinks();
   initScrollFx();
+  initKinetic();
   initTapFallback();
   const viewer = initLightbox({
     getGroup: (img) => $$('img', img.closest('[data-lightbox]') || document),
