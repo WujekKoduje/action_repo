@@ -245,16 +245,6 @@ export const SECTIONS = {
         "settings": "16mm · f/11 · 1/240s · ISO 640"
       },
       {
-        "src": "./images/automotive-27.webp",
-        "full": "./images/automotive-27-full.webp",
-        "w": 1800,
-        "h": 1200,
-        "alt": "Low black coupe parked in an industrial yard under a crane",
-        "chip": "FUJIFILM X-T3 · XF16-55mm F2.8 · 16mm · f/2.8 · 1/3800s · ISO 640",
-        "camera": "FUJIFILM X-T3 · XF16-55mm F2.8",
-        "settings": "16mm · f/2.8 · 1/3800s · ISO 640"
-      },
-      {
         "src": "./images/automotive-28.webp",
         "full": "./images/automotive-28-full.webp",
         "w": 1800,
@@ -267,6 +257,26 @@ export const SECTIONS = {
         "w": 1800,
         "h": 2250,
         "alt": "Yellow Ferrari Testarossa head-on on a seafront promenade"
+      },
+      {
+        "src": "./images/automotive-45.webp",
+        "full": "./images/automotive-45-full.webp",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Black Nissan 200SX with raised pop-up headlights between machines in an industrial yard",
+        "chip": "FUJIFILM X-T3 · XF16-55mm F2.8 · 20mm · f/2.8 · 1/3800s · ISO 640",
+        "camera": "FUJIFILM X-T3 · XF16-55mm F2.8",
+        "settings": "20mm · f/2.8 · 1/3800s · ISO 640"
+      },
+      {
+        "src": "./images/automotive-46.webp",
+        "full": "./images/automotive-46-full.webp",
+        "w": 1800,
+        "h": 1200,
+        "alt": "Black Nissan 200SX in front of a large crushing machine",
+        "chip": "FUJIFILM X-T3 · XF16-55mm F2.8 · 16mm · f/2.8 · 1/2500s · ISO 640",
+        "camera": "FUJIFILM X-T3 · XF16-55mm F2.8",
+        "settings": "16mm · f/2.8 · 1/2500s · ISO 640"
       },
       {
         "src": "./images/automotive-30.webp",
@@ -921,6 +931,13 @@ export const SECTIONS = {
   "products": {
     "title": "Products",
     "items": [
+      {
+        "src": "./images/product-16.webp",
+        "full": "./images/product-16-full.webp",
+        "w": 1200,
+        "h": 800,
+        "alt": "BYLD WALLE control screen framed by blurred machinery"
+      },
       {
         "src": "./images/product-1.webp",
         "full": "./images/product-1-full.webp",

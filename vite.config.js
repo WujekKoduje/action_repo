@@ -6,7 +6,7 @@ import { galleryPages } from './scripts/gallery-pages.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
 
 // Relative base keeps the build portable: it works when served from the domain
-// root, from a GitHub Pages project path (/action_repo/), or from `vite preview`.
+// root, from a GitHub Pages project path (/lukaszmatysiak-art/), or from `vite preview`.
 export default defineConfig({
   base: './',
   plugins: [galleryPages()],
