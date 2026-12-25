@@ -12,7 +12,7 @@ replaced their look and kept their content and functions.
 
 | Page                          | What it is                                                                                                   |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `index.html`                  | Portfolio — hero with the **colour band** (one strip per photo; slide along it to look through all of them), "every frame matters", numbers, brand marquee, then five preview sections (**Automotive** with a randomized hero shot, **Portraits**, **Cars & People**, **Products**, **Pets**), each ending in a link to its full gallery, then contact and a footer. The **Camera Experience** section is commented out for now; the footer links to its page. |
+| `index.html`                  | Portfolio — hero with the **colour band** (one strip per horizontal photo; slide along it to look through them), "every frame matters", numbers, brand marquee, then five preview sections (**Automotive** with a randomized hero shot, **Portraits**, **Cars & People**, **Products**, **Pets**), each ending in a link to its full gallery, then contact and a footer. The **Camera Experience** section is commented out for now; the footer links to its page. |
 | `automotive.html`, `portraits.html`, `automotive-portraits.html`, `products.html`, `pets.html` | The full galleries. Uncropped rows, order (original / by colour) and size (S / M / L, remembered) switches, EXIF captions on automotive, client-side switching between them from the nav. The five files are made from `gallery.html` by `scripts/gallery-pages.mjs`; the address from before, `gallery.html?section=<key>`, still works. |
 | `contact.html`                | Contact form (name / email / phone / message) that delivers by email through [Web3Forms](https://web3forms.com). Works without JS too (plain POST, redirected back to `contact.html?sent=1`). The nav's Contact link tracks the visitor's scroll position (`?from=<section>`) so *Back to portfolio* returns them where they were. |
 | `camera.html`                 | **Camera Experience** — a scroll/swipe-driven 3D Canon EOS 5D Mark IV on a hand-written WebGL 1.0 renderer. Turn it with scroll or a sideways drag; once its back faces you, START/STOP → PLAY → SET drive the rear monitor through a menu and 13 frames. Standalone styles (`src/camera.css`) — doesn't load the shared sheet. |
@@ -88,7 +88,7 @@ npm test           # build + scripts/smoke.mjs — HEAD-checks every asset /
 ## Images
 
 The ~500 MB of originals from the design handoff are **not** committed.
-`public/images/` holds the optimized derivatives the site loads (~33 MB, 110
+`public/images/` holds the optimized derivatives the site loads (~40 MB, 127
 photos × 2 sizes + logos + camera frames) and `src/gallery-data.js` is generated
 alongside them.
 
@@ -98,6 +98,8 @@ found, its published copies are kept as they are:
 
 ```bash
 npm run optimize:images -- "/path/to/handoff/.../project/uploads"
+# only photos that have no files yet, e.g. after adding some to the manifest:
+npm run optimize:images -- --new
 # data only (no re-encode), e.g. after editing photo-manifest.mjs:
 npm run optimize:images -- --data-only
 ```

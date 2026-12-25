@@ -29,6 +29,21 @@ export const PAINT = {
  "automotive-27": ["#7f8b8d", "#131213"],
  "automotive-28": ["#e8b640", "#131213"],
  "automotive-29": ["#deb14d", "#131213"],
+ "automotive-30": ["#1887ba", "#131213"],
+ "automotive-31": ["#fcd111", "#131213"],
+ "automotive-32": ["#f69022", "#131213"],
+ "automotive-33": ["#6f9409", "#131213"],
+ "automotive-34": ["#535559", "#ffffff"],
+ "automotive-35": ["#013578", "#ffffff"],
+ "automotive-36": ["#62625d", "#ffffff"],
+ "automotive-37": ["#9fba26", "#131213"],
+ "automotive-38": ["#d16d67", "#131213"],
+ "automotive-39": ["#d2d3d9", "#131213"],
+ "automotive-40": ["#46484b", "#ffffff"],
+ "automotive-41": ["#7e807f", "#131213"],
+ "automotive-42": ["#847d78", "#131213"],
+ "automotive-43": ["#424b4f", "#ffffff"],
+ "automotive-44": ["#a97f5f", "#131213"],
  "portrait-1": ["#995632", "#ffffff"],
  "portrait-2": ["#d8d2d1", "#131213"],
  "portrait-3": ["#9a644a", "#ffffff"],
@@ -67,7 +82,6 @@ export const PAINT = {
  "portrait-36": ["#121212", "#ffffff"],
  "portrait-37": ["#ada4a3", "#131213"],
  "portrait-38": ["#0e0c0c", "#ffffff"],
- "cars-1": ["#1887b9", "#131213"],
  "cars-2": ["#524a40", "#ffffff"],
  "cars-3": ["#93a19b", "#131213"],
  "cars-4": ["#93a19b", "#131213"],
@@ -118,4 +132,4 @@ export const PAINT = {
 };
 
 // Every photo, greys first and then round the colour wheel.
-export const BAND = ["product-7","portrait-26","portrait-38","portrait-36","product-8","automotive-1","automotive-5","portrait-27","portrait-28","automotive-4","portrait-9","portrait-34","product-12","product-10","portrait-5","portrait-8","product-13","cars-2","portrait-13","product-14","product-9","automotive-14","automotive-11","portrait-15","portrait-11","portrait-10","cars-6","portrait-24","cars-7","pets-2","automotive-9","automotive-27","portrait-17","cars-13","automotive-6","product-4","cars-3","cars-4","portrait-21","product-3","portrait-19","product-5","portrait-37","pets-1","automotive-2","product-2","portrait-20","automotive-20","product-1","portrait-6","portrait-18","portrait-2","cars-9","cars-8","automotive-18","automotive-7","portrait-25","automotive-26","portrait-30","portrait-23","automotive-16","portrait-29","portrait-31","cars-12","portrait-12","portrait-14","cars-24","cars-23","product-11","portrait-33","portrait-7","portrait-35","portrait-3","cars-17","portrait-1","portrait-22","product-15","automotive-10","pets-3","pets-7","product-6","automotive-3","pets-8","portrait-32","automotive-24","automotive-25","automotive-29","automotive-28","automotive-22","pets-6","automotive-21","automotive-23","pets-5","pets-4","pets-9","cars-14","automotive-8","cars-15","portrait-4","portrait-16","cars-1","cars-18","automotive-15","cars-11","automotive-13","cars-5","cars-16","cars-20","cars-22","cars-19","cars-21","automotive-12","cars-10"];
+export const BAND = ["product-7","portrait-26","portrait-38","portrait-36","product-8","automotive-1","automotive-5","portrait-27","portrait-28","automotive-4","portrait-9","portrait-34","product-12","product-10","portrait-5","portrait-8","product-13","automotive-40","automotive-43","cars-2","portrait-13","product-14","product-9","automotive-34","automotive-14","automotive-36","automotive-11","portrait-15","portrait-11","portrait-10","cars-6","portrait-24","cars-7","automotive-42","automotive-41","pets-2","automotive-9","automotive-27","portrait-17","cars-13","automotive-6","product-4","cars-3","cars-4","portrait-21","product-3","portrait-19","product-5","portrait-37","pets-1","automotive-2","product-2","portrait-20","automotive-20","product-1","portrait-6","portrait-18","automotive-39","portrait-2","cars-9","cars-8","automotive-18","automotive-7","portrait-25","automotive-26","automotive-38","portrait-30","portrait-23","automotive-16","portrait-29","portrait-31","cars-12","portrait-12","portrait-14","cars-24","cars-23","product-11","portrait-33","portrait-7","portrait-35","portrait-3","cars-17","portrait-1","portrait-22","product-15","automotive-10","pets-3","pets-7","product-6","automotive-3","automotive-44","automotive-32","pets-8","portrait-32","automotive-24","automotive-25","automotive-29","automotive-28","automotive-22","automotive-31","pets-6","automotive-21","automotive-23","pets-5","pets-4","pets-9","cars-14","automotive-8","automotive-37","cars-15","automotive-33","portrait-4","portrait-16","automotive-30","cars-18","automotive-15","cars-11","automotive-35","automotive-13","cars-5","cars-16","cars-20","cars-22","cars-19","cars-21","automotive-12","cars-10"];

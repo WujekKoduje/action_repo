@@ -70,8 +70,8 @@ function initSeeAllCounts() {
 }
 
 /* ---------- Hero: the colour band ----------
-   One strip per photo, in paint order. Sliding along it repaints the frame in
-   that photo's colour at once and the photo follows; the Leica is home. */
+   One strip per horizontal photo, in paint order. Sliding along it repaints the
+   frame in that photo's colour at once and the photo follows; the Leica is home. */
 const HERO_SLUG = 'product-8'; // the gallery's copy of the hero photo
 const REST_MS = 2200; // mouse away this long → back to the Leica
 
@@ -83,7 +83,9 @@ function initHero(viewer) {
   const hint = $('#heroHint');
   if (!band || !frame || !shot) return;
 
-  const slugs = bandOrder();
+  // Horizontal photos suit the wide frame, and fewer strips are easier to hit.
+  // The Leica stays, though it is upright: the band starts and rests there.
+  const slugs = bandOrder().filter((slug) => slug === HERO_SLUG || photo(slug).w > photo(slug).h);
   const strips = fillBand(band, slugs);
   const home = slugs.indexOf(HERO_SLUG);
   const homeLine = line.textContent;
@@ -92,7 +94,7 @@ function initHero(viewer) {
   let sharpTimer = 0;
 
   band.setAttribute('aria-valuemax', String(slugs.length));
-  if (hint) hint.textContent = `Slide along the colours to look through all ${slugs.length} photos`;
+  if (hint) hint.textContent = `Slide along the colours to look through ${slugs.length} photos`;
 
   const viewerShots = () =>
     slugs.map((slug) => {
