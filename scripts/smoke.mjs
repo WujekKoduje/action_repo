@@ -326,7 +326,7 @@ async function run() {
 
     // ---- invariants ----
     console.log('\ninvariants:');
-    const expected = { automotive: 42, portraits: 38, 'automotive-portraits': 23, products: 15, pets: 9 };
+    const expected = { automotive: 43, portraits: 38, 'automotive-portraits': 23, products: 16, pets: 9 };
     for (const [k, n] of Object.entries(expected)) {
       SECTIONS[k]?.items.length === n
         ? ok(`${k}: ${n} photos`)

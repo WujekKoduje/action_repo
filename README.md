@@ -88,7 +88,7 @@ npm test           # build + scripts/smoke.mjs — HEAD-checks every asset /
 ## Images
 
 The ~500 MB of originals from the design handoff are **not** committed.
-`public/images/` holds the optimized derivatives the site loads (~40 MB, 127
+`public/images/` holds the optimized derivatives the site loads (~40 MB, 129
 photos × 2 sizes + logos + camera frames) and `src/gallery-data.js` is generated
 alongside them.
 

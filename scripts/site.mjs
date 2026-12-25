@@ -17,7 +17,7 @@ export const SHARE_PHOTOS = {
   pets: { file: 'pets-3-full.webp', y: 0.4 },
 };
 
-// "42 automotive photos by …"
+// "… automotive photos by …"
 export const PHOTO_WORDS = {
   automotive: 'automotive photos',
   portraits: 'portraits',

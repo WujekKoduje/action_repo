@@ -25,8 +25,9 @@
 // photos in the handoff uploads, hence the per-item `dir`.
 const WT_2026_11 = 'C:/Users/LukaszMatysiak/Downloads/wetransfer_image00001-jpeg_2026-11-06_1042';
 
-// WeTransfer of 2026-12-25, same names again.
+// Two WeTransfers of 2026-12-25, same names again.
 const WT_2026_12 = 'C:/Users/LukaszMatysiak/Downloads/wetransfer_image00001-jpeg_2026-12-25_1247';
+const WT_2026_12_B = 'C:/Users/LukaszMatysiak/Downloads/wetransfer_image00001-jpeg_2026-12-25_1407';
 
 // Portraits saved straight into Downloads on 2026-11-27 (shot 16 + 21 Nov).
 const DL_2026_11_27 = 'C:/Users/LukaszMatysiak/Downloads';
@@ -61,10 +62,12 @@ export const SECTIONS = {
       { dir: WT_2026_11, file: 'image00001.jpeg', slug: 'automotive-24', alt: 'Yellow Renault Mégane RS from behind beside a modern office building', camera: 'Canon EOS-1D X · EF70-200mm f/2.8L IS III', settings: '123mm · f/2.8 · 1/500s · ISO 200' },
       { dir: WT_2026_11, file: 'image00002.jpeg', slug: 'automotive-25', alt: 'Yellow Renault Mégane RS on a ramp lined with autumn ivy', camera: 'Canon EOS-1D X · EF16-35mm f/4L IS', settings: '35mm · f/4 · 1/400s · ISO 200' },
       { dir: WT_2026_11, file: 'image00003.jpeg', slug: 'automotive-26', alt: 'Red Audi hatchback in an industrial yard with machinery behind', camera: 'FUJIFILM X-T3 · XF16-55mm F2.8', settings: '16mm · f/11 · 1/240s · ISO 640' },
-      { dir: WT_2026_11, file: 'image00004.jpeg', slug: 'automotive-27', alt: 'Low black coupe parked in an industrial yard under a crane', camera: 'FUJIFILM X-T3 · XF16-55mm F2.8', settings: '16mm · f/2.8 · 1/3800s · ISO 640' },
       // 28 / 29 carry no EXIF (cropped exports), so they have no camera chip.
       { dir: WT_2026_11, file: 'image00005.jpeg', slug: 'automotive-28', alt: 'Yellow Ferrari Testarossa from behind on a seafront promenade' },
       { dir: WT_2026_11, file: 'image00006.jpeg', slug: 'automotive-29', alt: 'Yellow Ferrari Testarossa head-on on a seafront promenade' },
+      // The horizontal one replaces automotive-27, where the car was too small.
+      { dir: WT_2026_12_B, file: 'image00002.jpeg', slug: 'automotive-45', alt: 'Black Nissan 200SX with raised pop-up headlights between machines in an industrial yard', camera: 'FUJIFILM X-T3 · XF16-55mm F2.8', settings: '20mm · f/2.8 · 1/3800s · ISO 640' },
+      { dir: WT_2026_12_B, file: 'image00003.jpeg', slug: 'automotive-46', alt: 'Black Nissan 200SX in front of a large crushing machine', camera: 'FUJIFILM X-T3 · XF16-55mm F2.8', settings: '16mm · f/2.8 · 1/2500s · ISO 640' },
       // Was cars-1 in Cars & People, but nobody can be seen in it.
       { file: 'photos-1787779976063-y6kn.jpg', slug: 'automotive-30', alt: 'Blue BMW M2 drifting through smoke on a forest road', camera: 'FUJIFILM X-T3 · XF16-55mm F2.8', settings: '52mm · f/4 · 1/500s · ISO 2000' },
       // Uprights come in twos, so they pair up in a row on phones.
@@ -167,6 +170,7 @@ export const SECTIONS = {
     title: 'Products',
     navLabel: '04 PRODUCTS',
     items: [
+      { dir: WT_2026_12_B, file: 'image00001.jpeg', slug: 'product-16', alt: 'BYLD WALLE control screen framed by blurred machinery' },
       { file: '20260714-DSCF6895-a4c0d101.jpeg', slug: 'product-1', alt: 'Aluminum profile close-up on BYLD production line' },
       { file: '20260714-DSCF6838-3cd498ae.jpeg', slug: 'product-2', alt: 'BYLD production hall entrance' },
       { file: '20260714-DSCF6851-5c3167ea.jpeg', slug: 'product-3', alt: 'BYLD facility corridor with signage' },
