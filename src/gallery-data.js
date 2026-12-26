@@ -189,7 +189,7 @@ export const SECTIONS = {
         "full": "./images/automotive-21-full.webp",
         "w": 1800,
         "h": 2700,
-        "alt": "Yellow Porsche Cayman GT4 in an underpass, framed by a blurred headlight",
+        "alt": "Yellow Porsche Cayman in an underpass, framed by a blurred headlight",
         "chip": "Canon EOS-1D X · EF70-200mm f/2.8L IS III · 70mm · f/2.8 · 1/1250s · ISO 200",
         "camera": "Canon EOS-1D X · EF70-200mm f/2.8L IS III",
         "settings": "70mm · f/2.8 · 1/1250s · ISO 200"
@@ -199,7 +199,7 @@ export const SECTIONS = {
         "full": "./images/automotive-22-full.webp",
         "w": 1800,
         "h": 1200,
-        "alt": "Yellow Porsche Cayman GT4 from behind on a sunlit road",
+        "alt": "Yellow Porsche Cayman from behind on a sunlit road",
         "chip": "Canon EOS-1D X · EF70-200mm f/2.8L IS III · 70mm · f/2.8 · 1/640s · ISO 320",
         "camera": "Canon EOS-1D X · EF70-200mm f/2.8L IS III",
         "settings": "70mm · f/2.8 · 1/640s · ISO 320"
@@ -209,7 +209,7 @@ export const SECTIONS = {
         "full": "./images/automotive-23-full.webp",
         "w": 1800,
         "h": 1200,
-        "alt": "Yellow Cayman GT4 and black Porsche Cayman under a bridge",
+        "alt": "Yellow and black Porsche Caymans under a bridge",
         "chip": "Canon EOS-1D X · EF70-200mm f/2.8L IS III · 70mm · f/2.8 · 1/1000s · ISO 200",
         "camera": "Canon EOS-1D X · EF70-200mm f/2.8L IS III",
         "settings": "70mm · f/2.8 · 1/1000s · ISO 200"
